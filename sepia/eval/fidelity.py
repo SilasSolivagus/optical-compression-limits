@@ -21,3 +21,13 @@ def char_error_rate(reference: str, hypothesis: str) -> float:
     if not reference:
         return 0.0
     return min(1.0, _levenshtein(reference, hypothesis) / len(reference))
+
+
+def length_ratio(reference: str, hypothesis: str) -> float:
+    """输出长度与参考长度之比。用于区分两类失败：
+    比值接近 0 表示识别不出内容；比值远大于 1 表示模型陷入重复幻觉。
+    CER 被钳在 1.0，这两种情况得分相同，必须靠本指标分辨。
+    """
+    if not reference:
+        return 0.0
+    return len(hypothesis) / len(reference)
