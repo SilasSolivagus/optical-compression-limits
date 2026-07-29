@@ -1,0 +1,22 @@
+[project]
+name = "sepia"
+version = "0.0.1"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "transformers==4.46.3",
+    "tokenizers==0.20.3",
+    "torch",
+    "Pillow",
+    "numpy",
+    "einops",
+    "easydict",
+    "addict",
+    "openai>=1.0",
+    "tiktoken",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
