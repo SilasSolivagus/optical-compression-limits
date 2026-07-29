@@ -175,6 +175,15 @@ git commit -m "feat: 项目骨架与 LLM 客户端"
 
 这是本项目唯一的自研核心。DeepSeek-OCR 的输入是图像，「文本如何排版成图像」由我们决定，且该步骤直接决定压缩效果上限。
 
+> **⚠️ 本任务下方 Step 4 的参考实现有 Critical 缺陷，执行时已被覆盖。**
+> `text.split(" ")` 对中文无效——中文无空格，整段会变成单个「词」，
+> 触发超宽兜底逻辑被当作单行画出并横向裁掉，而 `chars_rendered` 仍报告「全部渲染」。
+> 本项目语料为中文（见 Task 6），该缺陷会让全部实验数据无声失效。
+>
+> 实际实现要求：空格优先分词，**单元超宽时按字符断行**，
+> `chars_rendered` 只累计实际绘制的字符，并保证每轮迭代必然推进（不得死循环）。
+> 以仓库中 `sepia/render/text_to_image.py` 的实际代码为准。
+
 **Files:**
 - Create: `sepia/render/__init__.py`
 - Create: `sepia/render/config.py`
