@@ -38,19 +38,50 @@ def render_text(text: str, config) -> RenderResult:
         y = config.margin
         while y + line_height <= max_y and word_index < len(words):
             line_words: list[str] = []
+            # Try to fit complete words (space-based wrapping)
             while word_index < len(words):
                 candidate = " ".join(line_words + [words[word_index]])
                 if draw.textlength(candidate, font=font) > col_width:
                     break
                 line_words.append(words[word_index])
                 word_index += 1
-            if not line_words:
-                # 单词本身超过列宽，强制放入以避免死循环
-                line_words = [words[word_index]]
-                word_index += 1
-            line = " ".join(line_words)
-            draw.text((x0, y), line, font=font, fill=config.foreground)
-            chars_rendered += len(line) + 1  # 计入分隔空格
+
+            if line_words:
+                # Space-based wrapping: we have at least one word that fits
+                line = " ".join(line_words)
+                draw.text((x0, y), line, font=font, fill=config.foreground)
+                chars_rendered += len(line)
+                # Account for space before next word (if there is one)
+                if word_index < len(words):
+                    chars_rendered += 1
+            else:
+                # Character-level breaking: no words fit, break word into characters
+                word = words[word_index]
+
+                # Find longest character prefix that fits
+                fitted = ""
+                for char in word:
+                    test = fitted + char
+                    if draw.textlength(test, font=font) <= col_width:
+                        fitted += char
+                    else:
+                        break
+
+                # Guarantee termination: if nothing fits, draw at least one character
+                if not fitted and word:
+                    fitted = word[0]
+
+                if fitted:
+                    draw.text((x0, y), fitted, font=font, fill=config.foreground)
+                    chars_rendered += len(fitted)
+
+                    # Keep remainder for next line
+                    remainder = word[len(fitted):]
+                    if remainder:
+                        words[word_index] = remainder
+                    else:
+                        word_index += 1
+
             y += line_height
 
     chars_rendered = min(chars_rendered, len(text))
