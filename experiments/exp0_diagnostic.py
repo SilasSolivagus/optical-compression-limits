@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""诊断实验：识别错误的瓶颈是"看不清"还是"装不下"。
+
+这一步决定后续所有工作的方向，成本远低于其他实验，因此排在最前。
+
+问题：压缩比升高时准确率下降，原因有二，对策完全相反——
+  ① 分辨率限制：字太小、笔画糊，编码器认不出   → 优化字形与排版有效
+  ② 容量限制：字很清楚，但编码器压缩时丢信息   → 排版怎么调都无效
+
+设计：二维扫描，把两个变量分开。
+  变量 N  渲染进画布的字符数 —— 信息量
+  变量 S  字号             —— 清晰度
+  画布固定 1024×1024（对应 256 个视觉 token）
+
+判读：
+  准确率主要随 N 变化而对 S 不敏感  → 容量限制（假设 ②）
+  准确率主要随 S 变化              → 分辨率限制（假设 ①）
+
+注意：字号大 + 字符多的组合会溢出画布，此时实际渲染字数少于 N，
+信息量不再受控。这类组合单独标记并排除出主分析。
+"""
+from __future__ import annotations
+
+import json
+import os
+import tempfile
+from pathlib import Path
+
+import torch
+from transformers import AutoModel, AutoTokenizer
+
+from sepia.eval import char_error_rate, length_ratio, load_passages
+from sepia.render import RenderConfig, render_text
+
+CANVAS = 1024                      # 固定画布 = 固定 256 视觉 token
+CHAR_COUNTS = [500, 1000, 2000, 3000]
+FONT_SIZES = [10, 14, 20, 28]
+N_PASSAGES = 5
+MODEL_PATH = os.environ.get("SEPIA_MODEL_PATH", "deepseek-ai/DeepSeek-OCR")
+FONT_PATH = os.environ["SEPIA_FONT_PATH"]
+OUT = Path("results/exp0_diagnostic.jsonl")
+
+
+def load_model():
+    tokenizer = AutoTokenizer.from_pretrained(MODEL_PATH, trust_remote_code=True)
+    model = AutoModel.from_pretrained(
+        MODEL_PATH,
+        _attn_implementation="sdpa",   # 未装 flash-attn，本实验量级下差异可忽略
+        trust_remote_code=True,
+        use_safetensors=True,
+    )
+    return tokenizer, model.eval().cuda().to(torch.bfloat16)
+
+
+def main() -> None:
+    os.environ.setdefault("CUDA_VISIBLE_DEVICES", "0")
+    tokenizer, model = load_model()
+    passages = load_passages("data/corpus.txt")[:N_PASSAGES]
+    print(f"语料 {len(passages)} 段，组合 {len(CHAR_COUNTS)}×{len(FONT_SIZES)}")
+
+    OUT.parent.mkdir(exist_ok=True)
+    with OUT.open("w", encoding="utf-8") as f:
+        for pid, passage in enumerate(passages):
+            for n_chars in CHAR_COUNTS:
+                if len(passage) < n_chars:
+                    continue                      # 该段不够长，跳过
+                source = passage[:n_chars]
+                for font_size in FONT_SIZES:
+                    cfg = RenderConfig(
+                        canvas_size=CANVAS, font_path=FONT_PATH, font_size=font_size
+                    )
+                    rendered = render_text(source, cfg)
+                    overflowed = rendered.chars_rendered < len(source)
+
+                    with tempfile.TemporaryDirectory() as tmp:
+                        img = str(Path(tmp) / "p.png")
+                        rendered.image.save(img)
+                        out = model.infer(
+                            tokenizer,
+                            prompt="<image>\nFree OCR. ",
+                            image_file=img,
+                            output_path=tmp,
+                            base_size=CANVAS, image_size=CANVAS, crop_mode=False,
+                            test_compress=True, save_results=False,
+                        )
+
+                    # 只对真正画上去的那部分算保真度
+                    reference = source[: rendered.chars_rendered]
+                    hypothesis = str(out)
+                    rec = {
+                        "passage_id": pid,
+                        "n_chars": n_chars,
+                        "font_size": font_size,
+                        "chars_rendered": rendered.chars_rendered,
+                        "overflowed": overflowed,     # 溢出则信息量不受控，排除出主分析
+                        "cer": char_error_rate(reference, hypothesis),
+                        "length_ratio": length_ratio(reference, hypothesis),
+                    }
+                    f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                    f.flush()
+                    mark = " [溢出]" if overflowed else ""
+                    print(
+                        f"p{pid} N={n_chars:>4} S={font_size:>2} "
+                        f"渲染{rendered.chars_rendered:>4}字 CER={rec['cer']:.3f}{mark}"
+                    )
+
+
+if __name__ == "__main__":
+    main()

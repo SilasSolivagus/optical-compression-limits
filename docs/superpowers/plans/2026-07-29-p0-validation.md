@@ -555,7 +555,7 @@ model_name = "deepseek-ai/DeepSeek-OCR"
 tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=True)
 model = AutoModel.from_pretrained(
     model_name,
-    _attn_implementation="flash_attention_2",
+    _attn_implementation="sdpa",
     trust_remote_code=True,
     use_safetensors=True,
 )
@@ -1087,7 +1087,7 @@ def main() -> None:
     tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=True)
     model = AutoModel.from_pretrained(
         model_name,
-        _attn_implementation="flash_attention_2",
+        _attn_implementation="sdpa",
         trust_remote_code=True,
         use_safetensors=True,
     )
@@ -1164,8 +1164,13 @@ git commit -m "exp: 实验一完成，方案对照数据"
 - Create: `experiments/exp2_render_sweep.py`
 
 **Interfaces:**
-- Consumes: `sepia.render`、`sepia.eval.char_error_rate`
-- Produces: `results/exp2.jsonl`，每行 `{passage_id, render_slug, font_size, line_spacing, columns, margin, chars_rendered, cer}`
+- Consumes: `sepia.render`、`sepia.eval.char_error_rate`、`sepia.eval.length_ratio`
+- Produces: `results/exp2.jsonl`，每行 `{passage_id, render_slug, font_size, line_spacing, columns, margin, chars_rendered, chars_total, cer, length_ratio}`
+
+> **必须同时记录 `length_ratio`。** CER 被钳在 1.0，
+> 「OCR 陷入重复幻觉、吐出远超原文的文本」与「什么都没识别出来」会得到相同的 1.0。
+> 二者是性质完全不同的失败，只靠 CER 无法分辨，最优配置会选错。
+> `length_ratio` 接近 0 表示识别不出内容，远大于 1 表示重复幻觉。
 
 - [ ] **Step 1: 写扫描脚本**
 
@@ -1205,7 +1210,7 @@ def main() -> None:
     tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=True)
     model = AutoModel.from_pretrained(
         model_name,
-        _attn_implementation="flash_attention_2",
+        _attn_implementation="sdpa",
         trust_remote_code=True,
         use_safetensors=True,
     )
@@ -1241,6 +1246,7 @@ def main() -> None:
                     )
                 # 只对实际渲染进画布的那部分文本计算 CER
                 reference = passage[: rendered.chars_rendered]
+                hypothesis = str(out)
                 rec = {
                     "passage_id": pid,
                     "render_slug": cfg.slug(),
@@ -1250,7 +1256,9 @@ def main() -> None:
                     "margin": margin,
                     "chars_rendered": rendered.chars_rendered,
                     "chars_total": rendered.chars_total,
-                    "cer": char_error_rate(reference, str(out)),
+                    "cer": char_error_rate(reference, hypothesis),
+                    # CER 钳在 1.0，重复幻觉与完全识别不出同分，靠本指标分辨
+                    "length_ratio": length_ratio(reference, hypothesis),
                 }
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
                 f.flush()
