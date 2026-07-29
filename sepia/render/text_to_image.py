@@ -1,0 +1,57 @@
+"""把文本排版成灰度图像。按空白切词，逐列填充，装不下的部分记为溢出。"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from PIL import Image, ImageDraw, ImageFont
+
+
+@dataclass
+class RenderResult:
+    image: Image.Image
+    chars_rendered: int
+    chars_total: int
+
+    @property
+    def overflow_ratio(self) -> float:
+        if self.chars_total == 0:
+            return 0.0
+        return 1.0 - self.chars_rendered / self.chars_total
+
+
+def render_text(text: str, config) -> RenderResult:
+    size = config.canvas_size
+    image = Image.new("L", (size, size), color=config.background)
+    draw = ImageDraw.Draw(image)
+    font = ImageFont.truetype(config.font_path, config.font_size)
+
+    line_height = int(config.font_size * config.line_spacing)
+    col_width = (size - 2 * config.margin) // config.columns
+    max_y = size - config.margin
+
+    words = text.split(" ")
+    word_index = 0
+    chars_rendered = 0
+
+    for col in range(config.columns):
+        x0 = config.margin + col * col_width
+        y = config.margin
+        while y + line_height <= max_y and word_index < len(words):
+            line_words: list[str] = []
+            while word_index < len(words):
+                candidate = " ".join(line_words + [words[word_index]])
+                if draw.textlength(candidate, font=font) > col_width:
+                    break
+                line_words.append(words[word_index])
+                word_index += 1
+            if not line_words:
+                # 单词本身超过列宽，强制放入以避免死循环
+                line_words = [words[word_index]]
+                word_index += 1
+            line = " ".join(line_words)
+            draw.text((x0, y), line, font=font, fill=config.foreground)
+            chars_rendered += len(line) + 1  # 计入分隔空格
+            y += line_height
+
+    chars_rendered = min(chars_rendered, len(text))
+    return RenderResult(image=image, chars_rendered=chars_rendered, chars_total=len(text))
