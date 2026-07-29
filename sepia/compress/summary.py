@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from sepia.compress.base import CompressionResult
-from sepia.llm import LLMClient, count_tokens
+from sepia.llm import LLMClient, ENCODER, count_tokens
 
 _SYSTEM = (
     "你是一个信息压缩器。把用户给的文本压缩到指定长度以内，"
@@ -18,9 +18,26 @@ class SummaryCompressor:
     def compress(self, text: str, budget_tokens: int) -> CompressionResult:
         user = f"请压缩到 {budget_tokens} 个 token 以内：\n\n{text}"
         out = self._llm.complete(_SYSTEM, user, max_tokens=budget_tokens)
+
+        # Measure output with our shared encoder
+        raw_tokens = count_tokens(out)
+        final_text = out
+        clipped = False
+
+        # If output exceeds budget, truncate it to exactly budget_tokens
+        if raw_tokens > budget_tokens:
+            ids = ENCODER.encode(out)
+            kept = ids[:budget_tokens]
+            final_text = ENCODER.decode(kept)
+            clipped = True
+
         return CompressionResult(
-            text=out,
-            token_cost=count_tokens(out),
+            text=final_text,
+            token_cost=count_tokens(final_text),
             method="summary",
-            meta={"budget": budget_tokens},
+            meta={
+                "budget": budget_tokens,
+                "raw_tokens": raw_tokens,
+                "clipped": clipped,
+            },
         )
