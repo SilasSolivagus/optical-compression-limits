@@ -31,6 +31,11 @@ class OpticalCompressor:
             raise ValueError(f"不支持的预算 {budget_tokens}，仅支持 {sorted(MODE_BY_BUDGET)}")
         base_size, image_size, crop_mode = MODE_BY_BUDGET[budget_tokens]
 
+        if self._render_config is not None and self._render_config.canvas_size != base_size:
+            raise ValueError(
+                f"画布尺寸与档位不匹配: 配置 canvas_size={self._render_config.canvas_size}, 需要 base_size={base_size}"
+            )
+
         cfg = self._render_config or RenderConfig(
             canvas_size=base_size, font_path=self._font_path, font_size=14
         )
