@@ -114,12 +114,13 @@ from dataclasses import dataclass
 import tiktoken
 from openai import OpenAI
 
-_ENCODER = tiktoken.get_encoding("cl100k_base")
+# 公开导出：全项目唯一的编码器实例，truncate 等模块复用它以保证口径一致
+ENCODER = tiktoken.get_encoding("cl100k_base")
 
 
 def count_tokens(text: str) -> int:
     """统一的 token 计数口径。所有方案的 token 预算都以此为准。"""
-    return len(_ENCODER.encode(text))
+    return len(ENCODER.encode(text))
 
 
 @dataclass
@@ -415,14 +416,14 @@ class Compressor(Protocol):
 from __future__ import annotations
 
 from sepia.compress.base import CompressionResult
-from sepia.llm import _ENCODER  # 复用统一的 token 计数口径，避免两处编码器不一致
+from sepia.llm import ENCODER  # 复用统一的 token 计数口径，避免两处编码器不一致
 
 
 class TruncateCompressor:
     def compress(self, text: str, budget_tokens: int) -> CompressionResult:
-        ids = _ENCODER.encode(text)
+        ids = ENCODER.encode(text)
         kept = ids[:budget_tokens]
-        out = _ENCODER.decode(kept)
+        out = ENCODER.decode(kept)
         return CompressionResult(
             text=out,
             token_cost=len(kept),
@@ -635,20 +636,35 @@ def test_非法预算报错():
         c.compress("abc", budget_tokens=137)
 
 
-def test_token_cost_等于档位视觉token数(monkeypatch):
-    class FakeModel:
-        def infer(self, *a, **k):
-            return "还原文本"
+class FakeModel:
+    """假的 DeepSeek-OCR，直接返回固定文本，避免测试依赖 GPU。"""
 
-    c = OpticalCompressor(font_path="x", model=FakeModel(), tokenizer=object())
+    def infer(self, *args, **kwargs):
+        return "还原文本"
+
+
+class FakeImage:
+    def save(self, path):
+        pass
+
+
+class FakeRenderResult:
+    def __init__(self):
+        self.image = FakeImage()
+        self.chars_rendered = 10
+        self.chars_total = 10
+
+
+def test_token_cost_等于档位视觉token数(monkeypatch):
     monkeypatch.setattr(
         "sepia.compress.optical.render_text",
-        lambda text, cfg: type("R", (), {"image": type("I", (), {"save": lambda s, p: None})(),
-                                          "chars_rendered": 10, "chars_total": 10})(),
+        lambda text, cfg: FakeRenderResult(),
     )
+    c = OpticalCompressor(font_path="x", model=FakeModel(), tokenizer=object())
     r = c.compress("abc", budget_tokens=100)
     assert r.token_cost == 100
     assert r.method == "optical"
+    assert r.meta["chars_rendered"] == 10
 ```
 
 - [ ] **Step 2: 运行测试确认失败**
