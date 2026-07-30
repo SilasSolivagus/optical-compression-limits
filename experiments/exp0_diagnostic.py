@@ -51,7 +51,9 @@ def load_model():
     tokenizer = AutoTokenizer.from_pretrained(MODEL_PATH, trust_remote_code=True)
     model = AutoModel.from_pretrained(
         MODEL_PATH,
-        _attn_implementation="eager",   # 未装 flash-attn，本实验量级下差异可忽略
+        # 必须是 eager：该架构不支持 sdpa（transformers 会直接报错），
+        # 而 flash_attention_2 的 wheel 在本环境装不上。本实验量级下速度差异可接受。
+        _attn_implementation="eager",
         trust_remote_code=True,
         use_safetensors=True,
     )
@@ -78,6 +80,19 @@ def main() -> None:
                     rendered = render_text(source, cfg)
                     overflowed = rendered.chars_rendered < len(source)
 
+                    # 溢出组合的信息量不受控，本来就要排除出主分析。
+                    # 渲染很便宜（CPU），推理很贵（约 10s），所以只记容量、不做推理。
+                    if overflowed:
+                        f.write(json.dumps({
+                            "passage_id": pid, "n_chars": n_chars, "font_size": font_size,
+                            "chars_rendered": rendered.chars_rendered,
+                            "overflowed": True, "cer": None, "length_ratio": None,
+                        }, ensure_ascii=False) + "\n")
+                        f.flush()
+                        print(f"p{pid} N={n_chars:>4} S={font_size:>2} "
+                              f"容量{rendered.chars_rendered:>4}字 [溢出，跳过推理]")
+                        continue
+
                     with tempfile.TemporaryDirectory() as tmp:
                         img = str(Path(tmp) / "p.png")
                         rendered.image.save(img)
@@ -90,6 +105,11 @@ def main() -> None:
                             test_compress=True, save_results=False,
                             eval_mode=True,
                         )
+
+                    # infer 不传 eval_mode=True 会返回 None 并只把文本打到 stdout。
+                    # 若放任 str(None) 进入指标，CER 会恒为 1.0 而全程不报错。
+                    if out is None:
+                        raise RuntimeError("模型未返回文本，检查 eval_mode 是否为 True")
 
                     # 只对真正画上去的那部分算保真度
                     reference = source[: rendered.chars_rendered]

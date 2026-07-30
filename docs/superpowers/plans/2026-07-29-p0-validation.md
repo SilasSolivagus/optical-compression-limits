@@ -555,7 +555,7 @@ model_name = "deepseek-ai/DeepSeek-OCR"
 tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=True)
 model = AutoModel.from_pretrained(
     model_name,
-    _attn_implementation="sdpa",
+    _attn_implementation="eager",
     trust_remote_code=True,
     use_safetensors=True,
 )
@@ -1087,7 +1087,7 @@ def main() -> None:
     tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=True)
     model = AutoModel.from_pretrained(
         model_name,
-        _attn_implementation="sdpa",
+        _attn_implementation="eager",
         trust_remote_code=True,
         use_safetensors=True,
     )
@@ -1210,7 +1210,7 @@ def main() -> None:
     tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=True)
     model = AutoModel.from_pretrained(
         model_name,
-        _attn_implementation="sdpa",
+        _attn_implementation="eager",
         trust_remote_code=True,
         use_safetensors=True,
     )
