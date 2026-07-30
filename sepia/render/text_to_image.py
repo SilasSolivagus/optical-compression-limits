@@ -1,4 +1,8 @@
-"""把文本排版成灰度图像。按空白切词，逐列填充，装不下的部分记为溢出。"""
+"""把文本排版成灰度图像。按空白切词，逐列填充，装不下的部分记为溢出。
+
+任何空白序列（空格、换行、制表符等）都被视为单个单词边界。
+渲染后的布局不保留源文本的段落结构，只保留内容本身。
+"""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -29,7 +33,7 @@ def render_text(text: str, config) -> RenderResult:
     col_width = (size - 2 * config.margin) // config.columns
     max_y = size - config.margin
 
-    words = text.split(" ")
+    words = text.split()
     word_index = 0
     chars_rendered = 0
 

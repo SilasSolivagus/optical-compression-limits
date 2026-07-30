@@ -69,6 +69,10 @@ def main() -> None:
     OUT.parent.mkdir(exist_ok=True)
     with OUT.open("w", encoding="utf-8") as f:
         for pid, passage in enumerate(passages):
+            # 渲染器把任意空白折叠成一次断行机会，所以 chars_rendered 的下标
+            # 是相对「折叠后」的文本而言。参考文本必须同样归一化，
+            # 否则切片与原文错位，版式差异会被当成识别错误计入 CER。
+            passage = " ".join(passage.split())
             for n_chars in CHAR_COUNTS:
                 if len(passage) < n_chars:
                     continue                      # 该段不够长，跳过
@@ -111,9 +115,11 @@ def main() -> None:
                     if out is None:
                         raise RuntimeError("模型未返回文本，检查 eval_mode 是否为 True")
 
-                    # 只对真正画上去的那部分算保真度
+                    # 只对真正画上去的那部分算保真度。
+                    # 识别结果同样归一化：我们衡量的是内容存活率，不是版式还原度，
+                    # 不归一化的话模型自己的换行会被整段计为错误。
                     reference = source[: rendered.chars_rendered]
-                    hypothesis = str(out)
+                    hypothesis = " ".join(str(out).split())
                     rec = {
                         "passage_id": pid,
                         "n_chars": n_chars,
