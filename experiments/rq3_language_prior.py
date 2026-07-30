@@ -35,7 +35,7 @@ from sepia.render import RenderConfig, render_text
 CANVAS = 1024
 N_CHARS = 800          # 约 4× 压缩，位于已知可用区间内
 FONT_SIZES = [12, 16, 22]
-N_PASSAGES = 10
+N_PASSAGES = 20          # 首轮 10 段导致 n=21~30，统计不显著，补至全部语料
 CHUNK = 3              # B 组的切块粒度
 MODEL_PATH = os.environ.get("SEPIA_MODEL_PATH", "deepseek-ai/DeepSeek-OCR")
 FONT_PATH = os.environ["SEPIA_FONT_PATH"]
