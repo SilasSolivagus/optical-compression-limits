@@ -44,6 +44,8 @@ class OpticalCompressor:
         with tempfile.TemporaryDirectory() as tmp:
             img_path = str(Path(tmp) / "page.png")
             rendered.image.save(img_path)
+            # eval_mode=True 时模型返回识别文本；False 时仅流到 stdout 返回 None
+            # 必须使用 eval_mode=True 才能获取 OCR 输出，否则会捕获字符串 "None"，腐蚀所有测量
             out = self._model.infer(
                 self._tokenizer,
                 prompt="<image>\nFree OCR. ",
@@ -54,6 +56,12 @@ class OpticalCompressor:
                 crop_mode=crop_mode,
                 test_compress=True,
                 save_results=False,
+                eval_mode=True,
+            )
+
+        if out is None:
+            raise RuntimeError(
+                "模型未返回文本：model.infer() 返回 None。请检查是否传入了 eval_mode=True。"
             )
 
         return CompressionResult(

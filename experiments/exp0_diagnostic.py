@@ -33,8 +33,14 @@ from sepia.eval import char_error_rate, length_ratio, load_passages
 from sepia.render import RenderConfig, render_text
 
 CANVAS = 1024                      # 固定画布 = 固定 256 视觉 token
-CHAR_COUNTS = [500, 1000, 2000, 3000]
-FONT_SIZES = [10, 14, 20, 28]
+
+# 网格按真机实测标定：1024² 画布、字号 20 时装得下约 396 字。
+# 容量近似随字号平方反比，据此推算各字号容量：
+#   S=7 约 3200 / S=9 约 1950 / S=12 约 1100 / S=16 约 620 / S=22 约 330
+# 因此每个 N 都有若干字号装得下，形成可比较的阶梯；
+# 小字号是达到 10× 压缩的必要条件（字号 20 时压缩比仅 1.29，几乎没压缩）。
+CHAR_COUNTS = [200, 400, 800, 1600, 3000]
+FONT_SIZES = [7, 9, 12, 16, 22]
 N_PASSAGES = 5
 MODEL_PATH = os.environ.get("SEPIA_MODEL_PATH", "deepseek-ai/DeepSeek-OCR")
 FONT_PATH = os.environ["SEPIA_FONT_PATH"]
@@ -45,7 +51,7 @@ def load_model():
     tokenizer = AutoTokenizer.from_pretrained(MODEL_PATH, trust_remote_code=True)
     model = AutoModel.from_pretrained(
         MODEL_PATH,
-        _attn_implementation="sdpa",   # 未装 flash-attn，本实验量级下差异可忽略
+        _attn_implementation="eager",   # 未装 flash-attn，本实验量级下差异可忽略
         trust_remote_code=True,
         use_safetensors=True,
     )
@@ -82,6 +88,7 @@ def main() -> None:
                             output_path=tmp,
                             base_size=CANVAS, image_size=CANVAS, crop_mode=False,
                             test_compress=True, save_results=False,
+                            eval_mode=True,
                         )
 
                     # 只对真正画上去的那部分算保真度

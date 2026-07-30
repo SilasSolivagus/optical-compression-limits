@@ -91,3 +91,31 @@ def test_传给模型的档位参数正确(monkeypatch):
     assert fake_model.last_kwargs["base_size"] == 1280
     assert fake_model.last_kwargs["image_size"] == 1280
     assert fake_model.last_kwargs["crop_mode"] is False
+
+
+def test_传给模型的参数含eval_mode(monkeypatch):
+    monkeypatch.setattr(
+        "sepia.compress.optical.render_text",
+        lambda text, cfg: FakeRenderResult(),
+    )
+    fake_model = FakeModel()
+    c = OpticalCompressor(font_path="x", model=fake_model, tokenizer=object())
+    c.compress("abc", budget_tokens=256)
+    assert fake_model.last_kwargs["eval_mode"] is True
+
+
+class FakeModelReturnsNone:
+    """假的模型，infer() 返回 None，模拟不带 eval_mode=True 的行为。"""
+
+    def infer(self, *args, **kwargs):
+        return None
+
+
+def test_模型返回None时报错(monkeypatch):
+    monkeypatch.setattr(
+        "sepia.compress.optical.render_text",
+        lambda text, cfg: FakeRenderResult(),
+    )
+    c = OpticalCompressor(font_path="x", model=FakeModelReturnsNone(), tokenizer=object())
+    with pytest.raises(RuntimeError, match="模型未返回文本"):
+        c.compress("abc", budget_tokens=256)
