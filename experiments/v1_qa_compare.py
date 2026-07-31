@@ -117,6 +117,9 @@ def main() -> None:
                         "accuracy_fact": score_answers(llm, r.text, facts),
                         "accuracy_gist": score_answers(llm, r.text, gists),
                         "token_cost": r.token_cost, "meta": r.meta,
+                        # 保存压缩产物：裁判提示词若再需修正，可仅重算评分
+                        # 而无需重跑 GPU 推理。首轮未存，导致本次修正必须整体重跑。
+                        "compressed_text": r.text[:4000],
                     }
                     f.write(json.dumps(rec, ensure_ascii=False) + "\n")
                     f.flush()

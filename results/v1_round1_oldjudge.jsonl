@@ -1,0 +1,101 @@
+{"passage_id": 0, "method": "none", "budget": null, "accuracy_fact": 1.0, "accuracy_gist": 1.0, "token_cost": null, "n_fact": 4, "n_gist": 2}
+{"passage_id": 0, "method": "optical", "budget": 64, "accuracy_fact": 0.5, "accuracy_gist": 0.5, "token_cost": 64, "meta": {"chars_rendered": 706, "chars_total": 2978, "render_config": "c512_f16_l1.2_m16_col1"}}
+{"passage_id": 0, "method": "summary", "budget": 64, "accuracy_fact": 0.5, "accuracy_gist": 0.5, "token_cost": 64, "meta": {"budget": 64, "raw_tokens": 99, "clipped": true}}
+{"passage_id": 0, "method": "truncate", "budget": 64, "accuracy_fact": 0.25, "accuracy_gist": 0.0, "token_cost": 64, "meta": {"original_tokens": 3736}}
+{"passage_id": 0, "method": "optical", "budget": 100, "accuracy_fact": 1.0, "accuracy_gist": 0.5, "token_cost": 100, "meta": {"chars_rendered": 1113, "chars_total": 2978, "render_config": "c640_f16_l1.2_m16_col1"}}
+{"passage_id": 0, "method": "summary", "budget": 100, "accuracy_fact": 0.5, "accuracy_gist": 0.0, "token_cost": 100, "meta": {"budget": 100, "raw_tokens": 159, "clipped": true}}
+{"passage_id": 0, "method": "truncate", "budget": 100, "accuracy_fact": 0.25, "accuracy_gist": 0.5, "token_cost": 100, "meta": {"original_tokens": 3736}}
+{"passage_id": 0, "method": "optical", "budget": 256, "accuracy_fact": 0.75, "accuracy_gist": 1.0, "token_cost": 256, "meta": {"chars_rendered": 2794, "chars_total": 2978, "render_config": "c1024_f16_l1.2_m16_col1"}}
+{"passage_id": 0, "method": "summary", "budget": 256, "accuracy_fact": 1.0, "accuracy_gist": 1.0, "token_cost": 256, "meta": {"budget": 256, "raw_tokens": 319, "clipped": true}}
+{"passage_id": 0, "method": "truncate", "budget": 256, "accuracy_fact": 0.5, "accuracy_gist": 0.0, "token_cost": 256, "meta": {"original_tokens": 3736}}
+{"passage_id": 0, "method": "optical", "budget": 400, "accuracy_fact": 0.5, "accuracy_gist": 1.0, "token_cost": 400, "meta": {"chars_rendered": 2978, "chars_total": 2978, "render_config": "c1280_f16_l1.2_m16_col1"}}
+{"passage_id": 0, "method": "summary", "budget": 400, "accuracy_fact": 1.0, "accuracy_gist": 1.0, "token_cost": 400, "meta": {"budget": 400, "raw_tokens": 491, "clipped": true}}
+{"passage_id": 0, "method": "truncate", "budget": 400, "accuracy_fact": 0.75, "accuracy_gist": 0.5, "token_cost": 400, "meta": {"original_tokens": 3736}}
+{"passage_id": 1, "method": "none", "budget": null, "accuracy_fact": 1.0, "accuracy_gist": 1.0, "token_cost": null, "n_fact": 4, "n_gist": 2}
+{"passage_id": 1, "method": "optical", "budget": 64, "accuracy_fact": 0.5, "accuracy_gist": 0.0, "token_cost": 64, "meta": {"chars_rendered": 654, "chars_total": 2760, "render_config": "c512_f16_l1.2_m16_col1"}}
+{"passage_id": 1, "method": "summary", "budget": 64, "accuracy_fact": 0.25, "accuracy_gist": 0.0, "token_cost": 64, "meta": {"budget": 64, "raw_tokens": 90, "clipped": true}}
+{"passage_id": 1, "method": "truncate", "budget": 64, "accuracy_fact": 0.25, "accuracy_gist": 0.0, "token_cost": 64, "meta": {"original_tokens": 3189}}
+{"passage_id": 1, "method": "optical", "budget": 100, "accuracy_fact": 0.75, "accuracy_gist": 0.0, "token_cost": 100, "meta": {"chars_rendered": 1050, "chars_total": 2760, "render_config": "c640_f16_l1.2_m16_col1"}}
+{"passage_id": 1, "method": "summary", "budget": 100, "accuracy_fact": 0.25, "accuracy_gist": 0.0, "token_cost": 100, "meta": {"budget": 100, "raw_tokens": 148, "clipped": true}}
+{"passage_id": 1, "method": "truncate", "budget": 100, "accuracy_fact": 0.25, "accuracy_gist": 0.0, "token_cost": 100, "meta": {"original_tokens": 3189}}
+{"passage_id": 1, "method": "optical", "budget": 256, "accuracy_fact": 0.5, "accuracy_gist": 0.0, "token_cost": 256, "meta": {"chars_rendered": 2760, "chars_total": 2760, "render_config": "c1024_f16_l1.2_m16_col1"}}
+{"passage_id": 1, "method": "summary", "budget": 256, "accuracy_fact": 0.5, "accuracy_gist": 0.0, "token_cost": 256, "meta": {"budget": 256, "raw_tokens": 403, "clipped": true}}
+{"passage_id": 1, "method": "truncate", "budget": 256, "accuracy_fact": 0.25, "accuracy_gist": 0.0, "token_cost": 256, "meta": {"original_tokens": 3189}}
+{"passage_id": 1, "method": "optical", "budget": 400, "accuracy_fact": 0.5, "accuracy_gist": 0.0, "token_cost": 400, "meta": {"chars_rendered": 2760, "chars_total": 2760, "render_config": "c1280_f16_l1.2_m16_col1"}}
+{"passage_id": 1, "method": "summary", "budget": 400, "accuracy_fact": 0.5, "accuracy_gist": 0.0, "token_cost": 399, "meta": {"budget": 400, "raw_tokens": 642, "clipped": true}}
+{"passage_id": 1, "method": "truncate", "budget": 400, "accuracy_fact": 0.5, "accuracy_gist": 0.0, "token_cost": 400, "meta": {"original_tokens": 3189}}
+{"passage_id": 2, "method": "none", "budget": null, "accuracy_fact": 1.0, "accuracy_gist": 1.0, "token_cost": null, "n_fact": 4, "n_gist": 2}
+{"passage_id": 2, "method": "optical", "budget": 64, "accuracy_fact": 0.75, "accuracy_gist": 1.0, "token_cost": 64, "meta": {"chars_rendered": 680, "chars_total": 2992, "render_config": "c512_f16_l1.2_m16_col1"}}
+{"passage_id": 2, "method": "summary", "budget": 64, "accuracy_fact": 0.25, "accuracy_gist": 1.0, "token_cost": 64, "meta": {"budget": 64, "raw_tokens": 109, "clipped": true}}
+{"passage_id": 2, "method": "truncate", "budget": 64, "accuracy_fact": 0.25, "accuracy_gist": 1.0, "token_cost": 64, "meta": {"original_tokens": 3332}}
+{"passage_id": 2, "method": "optical", "budget": 100, "accuracy_fact": 0.75, "accuracy_gist": 1.0, "token_cost": 100, "meta": {"chars_rendered": 1107, "chars_total": 2992, "render_config": "c640_f16_l1.2_m16_col1"}}
+{"passage_id": 2, "method": "summary", "budget": 100, "accuracy_fact": 0.5, "accuracy_gist": 1.0, "token_cost": 100, "meta": {"budget": 100, "raw_tokens": 143, "clipped": true}}
+{"passage_id": 2, "method": "truncate", "budget": 100, "accuracy_fact": 0.25, "accuracy_gist": 1.0, "token_cost": 100, "meta": {"original_tokens": 3332}}
+{"passage_id": 2, "method": "optical", "budget": 256, "accuracy_fact": 1.0, "accuracy_gist": 1.0, "token_cost": 256, "meta": {"chars_rendered": 2992, "chars_total": 2992, "render_config": "c1024_f16_l1.2_m16_col1"}}
+{"passage_id": 2, "method": "summary", "budget": 256, "accuracy_fact": 0.75, "accuracy_gist": 1.0, "token_cost": 256, "meta": {"budget": 256, "raw_tokens": 331, "clipped": true}}
+{"passage_id": 2, "method": "truncate", "budget": 256, "accuracy_fact": 0.25, "accuracy_gist": 1.0, "token_cost": 256, "meta": {"original_tokens": 3332}}
+{"passage_id": 2, "method": "optical", "budget": 400, "accuracy_fact": 0.0, "accuracy_gist": 0.0, "token_cost": 400, "meta": {"chars_rendered": 2992, "chars_total": 2992, "render_config": "c1280_f16_l1.2_m16_col1"}}
+{"passage_id": 2, "method": "summary", "budget": 400, "accuracy_fact": 1.0, "accuracy_gist": 1.0, "token_cost": 338, "meta": {"budget": 400, "raw_tokens": 338, "clipped": false}}
+{"passage_id": 2, "method": "truncate", "budget": 400, "accuracy_fact": 0.5, "accuracy_gist": 1.0, "token_cost": 400, "meta": {"original_tokens": 3332}}
+{"passage_id": 3, "method": "none", "budget": null, "accuracy_fact": 1.0, "accuracy_gist": 1.0, "token_cost": null, "n_fact": 4, "n_gist": 2}
+{"passage_id": 3, "method": "optical", "budget": 64, "accuracy_fact": 1.0, "accuracy_gist": 0.5, "token_cost": 64, "meta": {"chars_rendered": 725, "chars_total": 2697, "render_config": "c512_f16_l1.2_m16_col1"}}
+{"passage_id": 3, "method": "summary", "budget": 64, "accuracy_fact": 0.75, "accuracy_gist": 0.0, "token_cost": 64, "meta": {"budget": 64, "raw_tokens": 90, "clipped": true}}
+{"passage_id": 3, "method": "truncate", "budget": 64, "accuracy_fact": 0.25, "accuracy_gist": 1.0, "token_cost": 64, "meta": {"original_tokens": 3067}}
+{"passage_id": 3, "method": "optical", "budget": 100, "accuracy_fact": 0.0, "accuracy_gist": 0.0, "token_cost": 100, "meta": {"chars_rendered": 1214, "chars_total": 2697, "render_config": "c640_f16_l1.2_m16_col1"}}
+{"passage_id": 3, "method": "summary", "budget": 100, "accuracy_fact": 1.0, "accuracy_gist": 0.0, "token_cost": 100, "meta": {"budget": 100, "raw_tokens": 137, "clipped": true}}
+{"passage_id": 3, "method": "truncate", "budget": 100, "accuracy_fact": 0.25, "accuracy_gist": 1.0, "token_cost": 100, "meta": {"original_tokens": 3067}}
+{"passage_id": 3, "method": "optical", "budget": 256, "accuracy_fact": 1.0, "accuracy_gist": 1.0, "token_cost": 256, "meta": {"chars_rendered": 2697, "chars_total": 2697, "render_config": "c1024_f16_l1.2_m16_col1"}}
+{"passage_id": 3, "method": "summary", "budget": 256, "accuracy_fact": 1.0, "accuracy_gist": 0.0, "token_cost": 221, "meta": {"budget": 256, "raw_tokens": 221, "clipped": false}}
+{"passage_id": 3, "method": "truncate", "budget": 256, "accuracy_fact": 0.5, "accuracy_gist": 0.0, "token_cost": 256, "meta": {"original_tokens": 3067}}
+{"passage_id": 3, "method": "optical", "budget": 400, "accuracy_fact": 0.25, "accuracy_gist": 1.0, "token_cost": 400, "meta": {"chars_rendered": 2697, "chars_total": 2697, "render_config": "c1280_f16_l1.2_m16_col1"}}
+{"passage_id": 3, "method": "summary", "budget": 400, "accuracy_fact": 1.0, "accuracy_gist": 0.0, "token_cost": 400, "meta": {"budget": 400, "raw_tokens": 537, "clipped": true}}
+{"passage_id": 3, "method": "truncate", "budget": 400, "accuracy_fact": 0.75, "accuracy_gist": 0.0, "token_cost": 400, "meta": {"original_tokens": 3067}}
+{"passage_id": 4, "method": "none", "budget": null, "accuracy_fact": 1.0, "accuracy_gist": 1.0, "token_cost": null, "n_fact": 4, "n_gist": 2}
+{"passage_id": 4, "method": "optical", "budget": 64, "accuracy_fact": 0.25, "accuracy_gist": 1.0, "token_cost": 64, "meta": {"chars_rendered": 681, "chars_total": 2791, "render_config": "c512_f16_l1.2_m16_col1"}}
+{"passage_id": 4, "method": "summary", "budget": 64, "accuracy_fact": 0.0, "accuracy_gist": 1.0, "token_cost": 64, "meta": {"budget": 64, "raw_tokens": 102, "clipped": true}}
+{"passage_id": 4, "method": "truncate", "budget": 64, "accuracy_fact": 0.0, "accuracy_gist": 1.0, "token_cost": 64, "meta": {"original_tokens": 3446}}
+{"passage_id": 4, "method": "optical", "budget": 100, "accuracy_fact": 0.5, "accuracy_gist": 1.0, "token_cost": 100, "meta": {"chars_rendered": 1141, "chars_total": 2791, "render_config": "c640_f16_l1.2_m16_col1"}}
+{"passage_id": 4, "method": "summary", "budget": 100, "accuracy_fact": 0.25, "accuracy_gist": 1.0, "token_cost": 100, "meta": {"budget": 100, "raw_tokens": 163, "clipped": true}}
+{"passage_id": 4, "method": "truncate", "budget": 100, "accuracy_fact": 0.0, "accuracy_gist": 1.0, "token_cost": 100, "meta": {"original_tokens": 3446}}
+{"passage_id": 4, "method": "optical", "budget": 256, "accuracy_fact": 0.5, "accuracy_gist": 0.5, "token_cost": 256, "meta": {"chars_rendered": 2706, "chars_total": 2791, "render_config": "c1024_f16_l1.2_m16_col1"}}
+{"passage_id": 4, "method": "summary", "budget": 256, "accuracy_fact": 0.5, "accuracy_gist": 1.0, "token_cost": 256, "meta": {"budget": 256, "raw_tokens": 281, "clipped": true}}
+{"passage_id": 4, "method": "truncate", "budget": 256, "accuracy_fact": 0.0, "accuracy_gist": 1.0, "token_cost": 256, "meta": {"original_tokens": 3446}}
+{"passage_id": 4, "method": "optical", "budget": 400, "accuracy_fact": 1.0, "accuracy_gist": 1.0, "token_cost": 400, "meta": {"chars_rendered": 2791, "chars_total": 2791, "render_config": "c1280_f16_l1.2_m16_col1"}}
+{"passage_id": 4, "method": "summary", "budget": 400, "accuracy_fact": 0.75, "accuracy_gist": 1.0, "token_cost": 311, "meta": {"budget": 400, "raw_tokens": 311, "clipped": false}}
+{"passage_id": 4, "method": "truncate", "budget": 400, "accuracy_fact": 0.0, "accuracy_gist": 1.0, "token_cost": 400, "meta": {"original_tokens": 3446}}
+{"passage_id": 5, "method": "none", "budget": null, "accuracy_fact": 1.0, "accuracy_gist": 1.0, "token_cost": null, "n_fact": 4, "n_gist": 2}
+{"passage_id": 5, "method": "optical", "budget": 64, "accuracy_fact": 0.75, "accuracy_gist": 0.5, "token_cost": 64, "meta": {"chars_rendered": 720, "chars_total": 2825, "render_config": "c512_f16_l1.2_m16_col1"}}
+{"passage_id": 5, "method": "summary", "budget": 64, "accuracy_fact": 0.25, "accuracy_gist": 0.0, "token_cost": 64, "meta": {"budget": 64, "raw_tokens": 139, "clipped": true}}
+{"passage_id": 5, "method": "truncate", "budget": 64, "accuracy_fact": 0.25, "accuracy_gist": 0.0, "token_cost": 64, "meta": {"original_tokens": 3445}}
+{"passage_id": 5, "method": "optical", "budget": 100, "accuracy_fact": 1.0, "accuracy_gist": 1.0, "token_cost": 100, "meta": {"chars_rendered": 1177, "chars_total": 2825, "render_config": "c640_f16_l1.2_m16_col1"}}
+{"passage_id": 5, "method": "summary", "budget": 100, "accuracy_fact": 0.25, "accuracy_gist": 0.0, "token_cost": 100, "meta": {"budget": 100, "raw_tokens": 199, "clipped": true}}
+{"passage_id": 5, "method": "truncate", "budget": 100, "accuracy_fact": 0.25, "accuracy_gist": 0.0, "token_cost": 100, "meta": {"original_tokens": 3445}}
+{"passage_id": 5, "method": "optical", "budget": 256, "accuracy_fact": 1.0, "accuracy_gist": 1.0, "token_cost": 256, "meta": {"chars_rendered": 2825, "chars_total": 2825, "render_config": "c1024_f16_l1.2_m16_col1"}}
+{"passage_id": 5, "method": "summary", "budget": 256, "accuracy_fact": 0.5, "accuracy_gist": 0.0, "token_cost": 256, "meta": {"budget": 256, "raw_tokens": 530, "clipped": true}}
+{"passage_id": 5, "method": "truncate", "budget": 256, "accuracy_fact": 0.5, "accuracy_gist": 0.0, "token_cost": 256, "meta": {"original_tokens": 3445}}
+{"passage_id": 5, "method": "optical", "budget": 400, "accuracy_fact": 0.0, "accuracy_gist": 0.0, "token_cost": 400, "meta": {"chars_rendered": 2825, "chars_total": 2825, "render_config": "c1280_f16_l1.2_m16_col1"}}
+{"passage_id": 5, "method": "summary", "budget": 400, "accuracy_fact": 0.5, "accuracy_gist": 0.5, "token_cost": 400, "meta": {"budget": 400, "raw_tokens": 772, "clipped": true}}
+{"passage_id": 5, "method": "truncate", "budget": 400, "accuracy_fact": 0.5, "accuracy_gist": 0.0, "token_cost": 400, "meta": {"original_tokens": 3445}}
+{"passage_id": 6, "method": "none", "budget": null, "accuracy_fact": 1.0, "accuracy_gist": 1.0, "token_cost": null, "n_fact": 4, "n_gist": 2}
+{"passage_id": 6, "method": "optical", "budget": 64, "accuracy_fact": 0.5, "accuracy_gist": 0.5, "token_cost": 64, "meta": {"chars_rendered": 717, "chars_total": 2865, "render_config": "c512_f16_l1.2_m16_col1"}}
+{"passage_id": 6, "method": "summary", "budget": 64, "accuracy_fact": 0.5, "accuracy_gist": 0.0, "token_cost": 64, "meta": {"budget": 64, "raw_tokens": 89, "clipped": true}}
+{"passage_id": 6, "method": "truncate", "budget": 64, "accuracy_fact": 0.25, "accuracy_gist": 0.0, "token_cost": 64, "meta": {"original_tokens": 3886}}
+{"passage_id": 6, "method": "optical", "budget": 100, "accuracy_fact": 0.75, "accuracy_gist": 0.5, "token_cost": 100, "meta": {"chars_rendered": 1141, "chars_total": 2865, "render_config": "c640_f16_l1.2_m16_col1"}}
+{"passage_id": 6, "method": "summary", "budget": 100, "accuracy_fact": 0.5, "accuracy_gist": 0.5, "token_cost": 100, "meta": {"budget": 100, "raw_tokens": 100, "clipped": false}}
+{"passage_id": 6, "method": "truncate", "budget": 100, "accuracy_fact": 0.25, "accuracy_gist": 0.0, "token_cost": 100, "meta": {"original_tokens": 3886}}
+{"passage_id": 6, "method": "optical", "budget": 256, "accuracy_fact": 0.75, "accuracy_gist": 0.5, "token_cost": 256, "meta": {"chars_rendered": 2865, "chars_total": 2865, "render_config": "c1024_f16_l1.2_m16_col1"}}
+{"passage_id": 6, "method": "summary", "budget": 256, "accuracy_fact": 0.5, "accuracy_gist": 1.0, "token_cost": 223, "meta": {"budget": 256, "raw_tokens": 223, "clipped": false}}
+{"passage_id": 6, "method": "truncate", "budget": 256, "accuracy_fact": 0.5, "accuracy_gist": 0.0, "token_cost": 256, "meta": {"original_tokens": 3886}}
+{"passage_id": 6, "method": "optical", "budget": 400, "accuracy_fact": 0.0, "accuracy_gist": 0.0, "token_cost": 400, "meta": {"chars_rendered": 2865, "chars_total": 2865, "render_config": "c1280_f16_l1.2_m16_col1"}}
+{"passage_id": 6, "method": "summary", "budget": 400, "accuracy_fact": 0.5, "accuracy_gist": 0.5, "token_cost": 400, "meta": {"budget": 400, "raw_tokens": 569, "clipped": true}}
+{"passage_id": 6, "method": "truncate", "budget": 400, "accuracy_fact": 0.5, "accuracy_gist": 0.5, "token_cost": 400, "meta": {"original_tokens": 3886}}
+{"passage_id": 7, "method": "none", "budget": null, "accuracy_fact": 1.0, "accuracy_gist": 1.0, "token_cost": null, "n_fact": 4, "n_gist": 2}
+{"passage_id": 7, "method": "optical", "budget": 64, "accuracy_fact": 0.75, "accuracy_gist": 0.5, "token_cost": 64, "meta": {"chars_rendered": 708, "chars_total": 2972, "render_config": "c512_f16_l1.2_m16_col1"}}
+{"passage_id": 7, "method": "summary", "budget": 64, "accuracy_fact": 0.5, "accuracy_gist": 0.5, "token_cost": 64, "meta": {"budget": 64, "raw_tokens": 89, "clipped": true}}
+{"passage_id": 7, "method": "truncate", "budget": 64, "accuracy_fact": 0.0, "accuracy_gist": 0.0, "token_cost": 64, "meta": {"original_tokens": 3688}}
+{"passage_id": 7, "method": "optical", "budget": 100, "accuracy_fact": 1.0, "accuracy_gist": 0.5, "token_cost": 100, "meta": {"chars_rendered": 1215, "chars_total": 2972, "render_config": "c640_f16_l1.2_m16_col1"}}
+{"passage_id": 7, "method": "summary", "budget": 100, "accuracy_fact": 0.5, "accuracy_gist": 0.5, "token_cost": 100, "meta": {"budget": 100, "raw_tokens": 133, "clipped": true}}
+{"passage_id": 7, "method": "truncate", "budget": 100, "accuracy_fact": 0.25, "accuracy_gist": 0.0, "token_cost": 100, "meta": {"original_tokens": 3688}}
+{"passage_id": 7, "method": "optical", "budget": 256, "accuracy_fact": 1.0, "accuracy_gist": 1.0, "token_cost": 256, "meta": {"chars_rendered": 2972, "chars_total": 2972, "render_config": "c1024_f16_l1.2_m16_col1"}}
+{"passage_id": 7, "method": "summary", "budget": 256, "accuracy_fact": 0.75, "accuracy_gist": 0.5, "token_cost": 256, "meta": {"budget": 256, "raw_tokens": 398, "clipped": true}}
+{"passage_id": 7, "method": "truncate", "budget": 256, "accuracy_fact": 0.5, "accuracy_gist": 0.5, "token_cost": 256, "meta": {"original_tokens": 3688}}
