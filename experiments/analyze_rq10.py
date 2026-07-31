@@ -59,6 +59,20 @@ def main() -> None:
                             if cell else float("nan"))
             print(f"{c:<16}" + "".join(fmt.format(v) for v in vals))
 
+    # 重复幻觉率。CER 钳在 1.0，「认错一半」与「彻底崩溃」同分，须靠 length_ratio 分辨。
+    print("\n重复幻觉率（length_ratio > 1.5）")
+    print(f"{'配置':<16}" + "".join(f"S={s:<10}" for s in sizes))
+    for c in configs:
+        out = []
+        for s in sizes:
+            cell = cells.get((s, c), {})
+            if not cell:
+                out.append("—".ljust(12))
+                continue
+            h = sum(1 for x in cell.values() if (x["length_ratio"] or 0) > 1.5)
+            out.append(f"{h}/{len(cell)} ({h / len(cell):.0%})".ljust(12))
+        print(f"{c:<16}" + "".join(out))
+
     print(f"\n对基线的配对比较（主指标 effective_chars）")
     print(f"{'字号':<6}{'配置':<16}{'Δeff%':<12}{'t':<10}"
           f"{'ΔCER':<12}{'Δ装下字数':<12}{'判定':<10}")

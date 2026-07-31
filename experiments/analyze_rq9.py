@@ -63,6 +63,21 @@ def main() -> None:
             fmt = "{:<12.4f}" if low_better else "{:<12.1f}"
             print(f"{f:<16}" + "".join(fmt.format(v) for v in vals))
 
+    # 重复幻觉率。CER 钳在 1.0，「认错一半」与「彻底崩溃陷入重复」同分，
+    # 必须靠 length_ratio 分辨。判据 >1.5 与 analyze_exp0.py 保持一致。
+    print("\n重复幻觉率（length_ratio > 1.5，CER 无法与「认错字」区分）")
+    print(f"{'字体':<16}" + "".join(f"S={s:<10}" for s in sizes))
+    for f in fonts:
+        out = []
+        for s in sizes:
+            cell = cells.get((s, f), {})
+            if not cell:
+                out.append("—".ljust(12))
+                continue
+            h = sum(1 for x in cell.values() if (x["length_ratio"] or 0) > 1.5)
+            out.append(f"{h}/{len(cell)} ({h / len(cell):.0%})".ljust(12))
+        print(f"{f:<16}" + "".join(out))
+
     # H9a：字重轴上 CER 是否随笔画变粗而单调上升
     print("\n【H9a】字重轴单调性检验（RQ8 机制解释的直接检验）")
     for s in sizes:
