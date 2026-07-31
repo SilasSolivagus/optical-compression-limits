@@ -36,7 +36,7 @@ from sepia.render import RenderConfig, render_text
 TIERS = [(512, 64), (640, 100), (1024, 256), (1280, 400)]
 LENGTHS = [600, 2000]
 FONT_SIZE = 16
-N_PASSAGES = 8
+N_PASSAGES = 20         # 首轮 8 段导致每格 n=8，两个关键对比均不显著
 MODEL_PATH = os.environ.get("SEPIA_MODEL_PATH", "deepseek-ai/DeepSeek-OCR")
 FONT_PATH = os.environ["SEPIA_FONT_PATH"]
 OUT = Path("results/rq6_tier_anomaly.jsonl")
