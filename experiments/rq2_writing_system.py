@@ -104,13 +104,35 @@ def main() -> None:
     jobs += [("B", lang, i, t) for lang, ts in samples_b.items()
              for i, t in enumerate(ts)]
     total = len(jobs) * len(FONT_SIZES)
-    print(f"\n共 {total} 次推理")
+
+    # 断点续跑。远端机器曾因欠费被中途掐断，重跑全部代价过高。
+    # 推理在 temperature=0 下确定性已由 RQ8/RQ9 的六格重叠精确复现验证，
+    # 故续跑得到的结果与一次跑完等价。
+    # 损坏行（被杀时写了半行）直接丢弃，其对应组合会被重做。
+    finished: set[tuple] = set()
+    if OUT.exists():
+        kept = []
+        for line in OUT.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            try:
+                r = json.loads(line)
+            except json.JSONDecodeError:
+                continue                      # 半行，丢弃并重做
+            finished.add((r["arm"], r["lang"], r["sample_id"], r["font_size"]))
+            kept.append(line)
+        OUT.write_text("\n".join(kept) + ("\n" if kept else ""), encoding="utf-8")
+        print(f"\n续跑：已有 {len(finished)} 条完整结果，跳过")
 
     OUT.parent.mkdir(exist_ok=True)
-    done = 0
-    with OUT.open("w", encoding="utf-8") as f:
+    done = len(finished)
+    print(f"共 {total} 次推理，待跑 {total - done} 次")
+
+    with OUT.open("a", encoding="utf-8") as f:
         for arm, lang, sid, text in jobs:
             for font_size in FONT_SIZES:
+                if (arm, lang, sid, font_size) in finished:
+                    continue
                 cfg = RenderConfig(canvas_size=CANVAS, font_path=FONT_PATH,
                                    font_size=font_size)
                 rendered = render_text(text, cfg)
