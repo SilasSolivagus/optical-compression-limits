@@ -14,6 +14,9 @@ class RenderConfig:
     columns: int = 1
     background: int = 255      # 灰度背景值
     foreground: int = 0        # 灰度前景值
+    y_offset: int = 0          # 文本块起始纵坐标相对 margin 的额外下移量
+    # y_offset 为 RQ12 位置效应对照而加。默认 0 时行为与此前完全一致，
+    # 故不影响任何既有实验的复现。
 
     def slug(self) -> str:
         """用于结果文件命名的稳定标识。"""

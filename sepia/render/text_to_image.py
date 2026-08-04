@@ -37,9 +37,11 @@ def render_text(text: str, config) -> RenderResult:
     word_index = 0
     chars_rendered = 0
 
+    y_start = config.margin + getattr(config, "y_offset", 0)
+
     for col in range(config.columns):
         x0 = config.margin + col * col_width
-        y = config.margin
+        y = y_start
         while y + line_height <= max_y and word_index < len(words):
             line_words: list[str] = []
             # Try to fit complete words (space-based wrapping)
