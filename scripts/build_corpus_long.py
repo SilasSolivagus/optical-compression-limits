@@ -52,9 +52,18 @@ ZH_TITLES = [
 
 
 def fetch_extract(title: str, lang: str) -> str:
+    """取整篇正文。
+
+    中文必须带 variant=zh-cn 强制简体输出——中文维基同时服务简繁，
+    默认返回的正文混有大量繁体字。RQ12 首轮的中文臂即因此作废：
+    繁体字对该模型近似生僻字（见 RQ5b），会把 CER 推入重复生成崩溃区，
+    在那里任何自变量都测不出效应。
+    """
     q = urllib.parse.quote(title)
     url = (f"https://{lang}.wikipedia.org/w/api.php?action=query&prop=extracts"
            f"&explaintext=1&exsectionformat=plain&format=json&titles={q}")
+    if lang == "zh":
+        url += "&variant=zh-cn"
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=45) as resp:
         data = json.loads(resp.read().decode("utf-8"))
@@ -105,7 +114,7 @@ def main() -> None:
         build(EN_TITLES, "en", Path("data/corpus_long_en.txt"))
     if which in ("both", "zh"):
         print("\n=== 中文长流 ===")
-        build(ZH_TITLES, "zh", Path("data/corpus_long_zh.txt"))
+        build(ZH_TITLES, "zh", Path("data/corpus_long_zh_hans.txt"))
 
 
 if __name__ == "__main__":
