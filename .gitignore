@@ -10,3 +10,7 @@ data/*.tmp
 
 # 配图的 PNG 仅供人眼检查，产出物是 SVG
 figures/*.png
+
+# 对外信件草稿：含向论文作者要 arXiv 背书的措辞与起草策略，
+# 收信人若先在仓库里读到会很尴尬。本地保留，不公开。
+docs/outreach-*.md
