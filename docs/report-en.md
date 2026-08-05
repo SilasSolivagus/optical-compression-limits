@@ -102,6 +102,12 @@ document image (512² ~ 1280²)
 
 The original paper reports 97% OCR accuracy below 10× compression, falling to ~60% at 20×.
 
+![Pipeline and the three constraints](../figures/fig0_pipeline_en.svg)
+
+**Figure 0.** The full path of text through the pipeline, and where each of the three
+constraints binds. Red boxes are this report's three attributions; dashed lines point to
+the stage each one acts on.
+
 **One premise must be made explicit**: the model's input is an image, not text. To use it for
 compressing a textual context, one must render that text oneself — **and this step is outside
 the scope of the original paper.** Rendering choices (font, size, leading, layout) therefore
@@ -247,6 +253,12 @@ to `results/judge_grounding.jsonl` via `experiments/audit_judge_grounding.py`.
 
 Malformed returns: 0/288 (0.00%), so the `startswith("1")` parsing convention introduces no
 additional error.
+![Judge audit](../figures/fig4_judge_en.svg)
+
+**Figure 4.** The Empty, Garbled, and Unrelated conditions should all read 0.
+**On empty material the initial prompt scores 86% and the revised prompt still scores 72%** —
+prompt-level fixes are largely ineffective.
+
 
 **Three readings:**
 
@@ -392,6 +404,12 @@ Measured:
 **Neither prediction holds.** The curve is not monotonic but U-shaped: Thin is *worse* than
 Regular (ΔCER +0.041 at size 12), and Light is statistically indistinguishable from Regular
 (ΔCER −0.007, t = −0.07).
+
+![The weight curve](../figures/fig3_weight_en.svg)
+
+**Figure 3.** The dashed line is the pre-registered H9a prediction (monotonic rise with
+weight); the solid lines are what was measured. **The curve is U-shaped and both ends lose
+information**, and the Regular baseline already sits at the optimum.
 
 **H9a is falsified.** The correct mechanism is two-directional:
 
@@ -657,6 +675,13 @@ by a factor of 270.** This is a capacity effect, not a legibility effect. The wo
 this report's original claim — "the bottleneck is the minimum legible glyph size, **not**
 encoder capacity" — therefore does not hold.
 
+![The capacity effect](../figures/fig1_capacity_en.svg)
+
+**Figure 1.** Font size fixed at 12; only the character count changes. English (solid) stays
+perfectly legible throughout, yet CER rises from 0.003 to 0.437 — **this is capacity, not
+legibility.** Chinese (dashed, hollow) is contaminated by repetition collapse and is not
+usable for inference under the pre-registered reliability gate; shown for contrast only.
+
 #### 3.8.5 The revised statement
 
 ```
@@ -670,6 +695,11 @@ Revised                Glyph legibility and recognition capacity both constrain 
 **The S/N ratio of 2.3 from exp0 requires a scope limit**: it was measured at a low density of
 200 characters, where capacity does not bind and S naturally dominates. **It does not
 extrapolate to a filled canvas.**
+
+![Delivery ceiling](../figures/fig5_ceiling_en.svg)
+
+**Figure 5.** Shrinking type further buys no additional delivered bits. English peaks at size
+12; sizes 9 and 7 trigger the pre-registered decoder-limited exclusion rule (×).
 
 #### 3.8.6 Measured ceilings
 

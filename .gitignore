@@ -5,3 +5,6 @@ __pycache__/
 tmp/
 *.egg-info/
 data/
+
+# 配图的 PNG 仅供人眼检查，产出物是 SVG
+figures/*.png
