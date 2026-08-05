@@ -1,0 +1,56 @@
+[
+  {
+    "file": "corpus.txt",
+    "sha256": "a9f2d20932775a840c93901304479cb444742557739a30e54657bb0f62900fe0",
+    "bytes": 151040,
+    "chars": 55843,
+    "source": "中文维基百科 8 段 + 开源书稿章节 6 段 + GitHub 中文 issue 讨论 6 段",
+    "license": "CC BY-SA（维基）／各自开源许可（书稿）／公开内容（issue）",
+    "built_by": "build_corpus.py"
+  },
+  {
+    "file": "corpus_en.txt",
+    "sha256": "b41e2162ae52b43de83ba939f19b24aac6550677f50f9d7f4edb0f7d8643f971",
+    "bytes": 52773,
+    "chars": 52702,
+    "source": "英文维基百科正文 20 段",
+    "license": "CC BY-SA 4.0",
+    "built_by": "build_corpus_en.py"
+  },
+  {
+    "file": "corpus_long_en.txt",
+    "sha256": "94dcc9f707b144c1be354a51d1f35b4bc3991a47e48a65a76cb7ffea2b94ee39",
+    "bytes": 944400,
+    "chars": 942957,
+    "source": "英文维基百科整篇正文长流",
+    "license": "CC BY-SA 4.0",
+    "built_by": "build_corpus_long.py en"
+  },
+  {
+    "file": "corpus_long_zh.txt",
+    "sha256": "9cbc9be3a6595346f39f5248e8d88751e7007ecb2c358202e90e26149bdaf909",
+    "bytes": 1248189,
+    "chars": 432501,
+    "source": "中文维基百科整篇正文长流（未强制简体，混繁体；RQ12 首轮用，已作废保留）",
+    "license": "CC BY-SA 4.0",
+    "built_by": "build_corpus_long.py zh（旧版）"
+  },
+  {
+    "file": "corpus_long_zh_hans.txt",
+    "sha256": "d768e361239761b714eb7b9797030f2a44570bd6a714b83cf2afe19b59eb1fa5",
+    "bytes": 1248318,
+    "chars": 432540,
+    "source": "中文维基百科整篇正文长流（variant=zh-cn 强制简体）",
+    "license": "CC BY-SA 4.0",
+    "built_by": "build_corpus_long.py zh"
+  },
+  {
+    "file": "corpus_zh_stream.txt",
+    "sha256": "0e67d0fc8a3e698e8a56b135c155faa38883439111a05b99af6e096cdd0db861",
+    "bytes": 437076,
+    "chars": 156250,
+    "source": "中文维基百科叙述性条目，简体 + 质量门槛（RQ12b 用）",
+    "license": "CC BY-SA 4.0",
+    "built_by": "build_corpus_zh_stream.py"
+  }
+]

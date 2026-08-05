@@ -4,7 +4,9 @@ __pycache__/
 .venv/
 tmp/
 *.egg-info/
-data/
+# 语料：清单与维基来源的语料入库以支持复现；
+# 仅排除体积大且可由脚本重建的中间产物（见 data/MANIFEST.json）
+data/*.tmp
 
 # 配图的 PNG 仅供人眼检查，产出物是 SVG
 figures/*.png
