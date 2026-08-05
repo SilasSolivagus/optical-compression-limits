@@ -1,0 +1,160 @@
+{"chars_rendered": 800, "cer": 0.1225, "length_ratio": 1.03625, "arm": "A", "lang": "zh", "sample_id": 0, "condition": "top", "y_offset": 0, "block_height": 166, "target_chars": 800}
+{"chars_rendered": 800, "cer": 1.0, "length_ratio": 2.19, "arm": "A", "lang": "zh", "sample_id": 0, "condition": "middle", "y_offset": 413, "block_height": 166, "target_chars": 800}
+{"chars_rendered": 781, "cer": 0.9871959026888605, "length_ratio": 1.3316261203585147, "arm": "A", "lang": "zh", "sample_id": 0, "condition": "bottom", "y_offset": 826, "block_height": 166, "target_chars": 800}
+{"chars_rendered": 800, "cer": 0.1225, "length_ratio": 1.03625, "arm": "B", "lang": "zh", "sample_id": 0, "condition": "fill_800", "y_offset": 0, "target_chars": 800}
+{"chars_rendered": 2000, "cer": 1.0, "length_ratio": 4.258, "arm": "B", "lang": "zh", "sample_id": 0, "condition": "fill_2000", "y_offset": 0, "target_chars": 2000}
+{"chars_rendered": 4000, "cer": 1.0, "length_ratio": 2.757, "arm": "B", "lang": "zh", "sample_id": 0, "condition": "fill_4000", "y_offset": 0, "target_chars": 4000}
+{"chars_rendered": 4793, "cer": 0.9100771959107031, "length_ratio": 0.5766743167118715, "arm": "B", "lang": "zh", "sample_id": 0, "condition": "fill_8000", "y_offset": 0, "target_chars": 8000}
+{"chars_rendered": 4793, "cer": 0.9100771959107031, "length_ratio": 0.5766743167118715, "arm": "B", "lang": "zh", "sample_id": 0, "condition": "fill_max", "y_offset": 0, "target_chars": 6000}
+{"chars_rendered": 800, "cer": 0.03125, "length_ratio": 0.98875, "arm": "A", "lang": "zh", "sample_id": 1, "condition": "top", "y_offset": 0, "block_height": 180, "target_chars": 800}
+{"chars_rendered": 800, "cer": 0.02625, "length_ratio": 0.9875, "arm": "A", "lang": "zh", "sample_id": 1, "condition": "middle", "y_offset": 406, "block_height": 180, "target_chars": 800}
+{"chars_rendered": 790, "cer": 0.04050632911392405, "length_ratio": 0.9898734177215189, "arm": "A", "lang": "zh", "sample_id": 1, "condition": "bottom", "y_offset": 812, "block_height": 180, "target_chars": 800}
+{"chars_rendered": 800, "cer": 0.03125, "length_ratio": 0.98875, "arm": "B", "lang": "zh", "sample_id": 1, "condition": "fill_800", "y_offset": 0, "target_chars": 800}
+{"chars_rendered": 2000, "cer": 0.1215, "length_ratio": 0.9725, "arm": "B", "lang": "zh", "sample_id": 1, "condition": "fill_2000", "y_offset": 0, "target_chars": 2000}
+{"chars_rendered": 4000, "cer": 1.0, "length_ratio": 2.05675, "arm": "B", "lang": "zh", "sample_id": 1, "condition": "fill_4000", "y_offset": 0, "target_chars": 4000}
+{"chars_rendered": 5169, "cer": 0.7107757786805958, "length_ratio": 0.5159605339524086, "arm": "B", "lang": "zh", "sample_id": 1, "condition": "fill_8000", "y_offset": 0, "target_chars": 8000}
+{"chars_rendered": 5169, "cer": 0.7107757786805958, "length_ratio": 0.5159605339524086, "arm": "B", "lang": "zh", "sample_id": 1, "condition": "fill_max", "y_offset": 0, "target_chars": 6000}
+{"chars_rendered": 800, "cer": 0.075, "length_ratio": 0.99875, "arm": "A", "lang": "zh", "sample_id": 2, "condition": "top", "y_offset": 0, "block_height": 152, "target_chars": 800}
+{"chars_rendered": 800, "cer": 1.0, "length_ratio": 15.415, "arm": "A", "lang": "zh", "sample_id": 2, "condition": "middle", "y_offset": 420, "block_height": 152, "target_chars": 800}
+{"chars_rendered": 762, "cer": 0.03543307086614173, "length_ratio": 0.9934383202099738, "arm": "A", "lang": "zh", "sample_id": 2, "condition": "bottom", "y_offset": 840, "block_height": 152, "target_chars": 800}
+{"chars_rendered": 800, "cer": 0.075, "length_ratio": 0.99875, "arm": "B", "lang": "zh", "sample_id": 2, "condition": "fill_800", "y_offset": 0, "target_chars": 800}
+{"chars_rendered": 2000, "cer": 0.114, "length_ratio": 0.993, "arm": "B", "lang": "zh", "sample_id": 2, "condition": "fill_2000", "y_offset": 0, "target_chars": 2000}
+{"chars_rendered": 4000, "cer": 0.72625, "length_ratio": 0.75925, "arm": "B", "lang": "zh", "sample_id": 2, "condition": "fill_4000", "y_offset": 0, "target_chars": 4000}
+{"chars_rendered": 5018, "cer": 0.9643284176962933, "length_ratio": 0.17736149860502193, "arm": "B", "lang": "zh", "sample_id": 2, "condition": "fill_8000", "y_offset": 0, "target_chars": 8000}
+{"chars_rendered": 5018, "cer": 0.9643284176962933, "length_ratio": 0.17736149860502193, "arm": "B", "lang": "zh", "sample_id": 2, "condition": "fill_max", "y_offset": 0, "target_chars": 6000}
+{"chars_rendered": 800, "cer": 1.0, "length_ratio": 16.44, "arm": "A", "lang": "zh", "sample_id": 3, "condition": "top", "y_offset": 0, "block_height": 138, "target_chars": 800}
+{"chars_rendered": 800, "cer": 1.0, "length_ratio": 3.89, "arm": "A", "lang": "zh", "sample_id": 3, "condition": "middle", "y_offset": 427, "block_height": 138, "target_chars": 800}
+{"chars_rendered": 740, "cer": 0.06621621621621622, "length_ratio": 0.9864864864864865, "arm": "A", "lang": "zh", "sample_id": 3, "condition": "bottom", "y_offset": 854, "block_height": 138, "target_chars": 800}
+{"chars_rendered": 800, "cer": 1.0, "length_ratio": 16.44, "arm": "B", "lang": "zh", "sample_id": 3, "condition": "fill_800", "y_offset": 0, "target_chars": 800}
+{"chars_rendered": 2000, "cer": 0.7945, "length_ratio": 0.974, "arm": "B", "lang": "zh", "sample_id": 3, "condition": "fill_2000", "y_offset": 0, "target_chars": 2000}
+{"chars_rendered": 4000, "cer": 0.9205, "length_ratio": 0.93, "arm": "B", "lang": "zh", "sample_id": 3, "condition": "fill_4000", "y_offset": 0, "target_chars": 4000}
+{"chars_rendered": 5221, "cer": 1.0, "length_ratio": 1.0850411798506034, "arm": "B", "lang": "zh", "sample_id": 3, "condition": "fill_8000", "y_offset": 0, "target_chars": 8000}
+{"chars_rendered": 5221, "cer": 1.0, "length_ratio": 1.0850411798506034, "arm": "B", "lang": "zh", "sample_id": 3, "condition": "fill_max", "y_offset": 0, "target_chars": 6000}
+{"chars_rendered": 800, "cer": 0.255, "length_ratio": 1.11375, "arm": "A", "lang": "zh", "sample_id": 4, "condition": "top", "y_offset": 0, "block_height": 180, "target_chars": 800}
+{"chars_rendered": 800, "cer": 0.58625, "length_ratio": 0.85875, "arm": "A", "lang": "zh", "sample_id": 4, "condition": "middle", "y_offset": 406, "block_height": 180, "target_chars": 800}
+{"chars_rendered": 746, "cer": 0.19302949061662197, "length_ratio": 0.8498659517426274, "arm": "A", "lang": "zh", "sample_id": 4, "condition": "bottom", "y_offset": 812, "block_height": 180, "target_chars": 800}
+{"chars_rendered": 800, "cer": 0.255, "length_ratio": 1.11375, "arm": "B", "lang": "zh", "sample_id": 4, "condition": "fill_800", "y_offset": 0, "target_chars": 800}
+{"chars_rendered": 2000, "cer": 1.0, "length_ratio": 2.735, "arm": "B", "lang": "zh", "sample_id": 4, "condition": "fill_2000", "y_offset": 0, "target_chars": 2000}
+{"chars_rendered": 4000, "cer": 1.0, "length_ratio": 1.95525, "arm": "B", "lang": "zh", "sample_id": 4, "condition": "fill_4000", "y_offset": 0, "target_chars": 4000}
+{"chars_rendered": 5046, "cer": 1.0, "length_ratio": 1.4546175188267936, "arm": "B", "lang": "zh", "sample_id": 4, "condition": "fill_8000", "y_offset": 0, "target_chars": 8000}
+{"chars_rendered": 5046, "cer": 1.0, "length_ratio": 1.4546175188267936, "arm": "B", "lang": "zh", "sample_id": 4, "condition": "fill_max", "y_offset": 0, "target_chars": 6000}
+{"chars_rendered": 800, "cer": 1.0, "length_ratio": 13.07625, "arm": "A", "lang": "zh", "sample_id": 5, "condition": "top", "y_offset": 0, "block_height": 180, "target_chars": 800}
+{"chars_rendered": 800, "cer": 0.57, "length_ratio": 1.28375, "arm": "A", "lang": "zh", "sample_id": 5, "condition": "middle", "y_offset": 406, "block_height": 180, "target_chars": 800}
+{"chars_rendered": 783, "cer": 0.648786717752235, "length_ratio": 0.4227330779054917, "arm": "A", "lang": "zh", "sample_id": 5, "condition": "bottom", "y_offset": 812, "block_height": 180, "target_chars": 800}
+{"chars_rendered": 800, "cer": 1.0, "length_ratio": 13.07625, "arm": "B", "lang": "zh", "sample_id": 5, "condition": "fill_800", "y_offset": 0, "target_chars": 800}
+{"chars_rendered": 2000, "cer": 1.0, "length_ratio": 5.5525, "arm": "B", "lang": "zh", "sample_id": 5, "condition": "fill_2000", "y_offset": 0, "target_chars": 2000}
+{"chars_rendered": 4000, "cer": 0.113, "length_ratio": 0.9975, "arm": "B", "lang": "zh", "sample_id": 5, "condition": "fill_4000", "y_offset": 0, "target_chars": 4000}
+{"chars_rendered": 5270, "cer": 1.0, "length_ratio": 1.561100569259962, "arm": "B", "lang": "zh", "sample_id": 5, "condition": "fill_8000", "y_offset": 0, "target_chars": 8000}
+{"chars_rendered": 5270, "cer": 1.0, "length_ratio": 1.561100569259962, "arm": "B", "lang": "zh", "sample_id": 5, "condition": "fill_max", "y_offset": 0, "target_chars": 6000}
+{"chars_rendered": 799, "cer": 1.0, "length_ratio": 5.2240300375469335, "arm": "A", "lang": "zh", "sample_id": 6, "condition": "top", "y_offset": 0, "block_height": 166, "target_chars": 800}
+{"chars_rendered": 799, "cer": 0.04505632040050062, "length_ratio": 0.9912390488110138, "arm": "A", "lang": "zh", "sample_id": 6, "condition": "middle", "y_offset": 413, "block_height": 166, "target_chars": 800}
+{"chars_rendered": 730, "cer": 0.03561643835616438, "length_ratio": 0.9904109589041096, "arm": "A", "lang": "zh", "sample_id": 6, "condition": "bottom", "y_offset": 826, "block_height": 166, "target_chars": 800}
+{"chars_rendered": 799, "cer": 1.0, "length_ratio": 5.2240300375469335, "arm": "B", "lang": "zh", "sample_id": 6, "condition": "fill_800", "y_offset": 0, "target_chars": 800}
+{"chars_rendered": 2000, "cer": 0.9875, "length_ratio": 0.9995, "arm": "B", "lang": "zh", "sample_id": 6, "condition": "fill_2000", "y_offset": 0, "target_chars": 2000}
+{"chars_rendered": 4000, "cer": 0.8515, "length_ratio": 0.4385, "arm": "B", "lang": "zh", "sample_id": 6, "condition": "fill_4000", "y_offset": 0, "target_chars": 4000}
+{"chars_rendered": 4871, "cer": 1.0, "length_ratio": 1.208170806815849, "arm": "B", "lang": "zh", "sample_id": 6, "condition": "fill_8000", "y_offset": 0, "target_chars": 8000}
+{"chars_rendered": 4871, "cer": 1.0, "length_ratio": 1.208170806815849, "arm": "B", "lang": "zh", "sample_id": 6, "condition": "fill_max", "y_offset": 0, "target_chars": 6000}
+{"chars_rendered": 800, "cer": 0.0475, "length_ratio": 0.995, "arm": "A", "lang": "zh", "sample_id": 7, "condition": "top", "y_offset": 0, "block_height": 166, "target_chars": 800}
+{"chars_rendered": 800, "cer": 0.06125, "length_ratio": 0.9925, "arm": "A", "lang": "zh", "sample_id": 7, "condition": "middle", "y_offset": 413, "block_height": 166, "target_chars": 800}
+{"chars_rendered": 754, "cer": 0.07692307692307693, "length_ratio": 0.986737400530504, "arm": "A", "lang": "zh", "sample_id": 7, "condition": "bottom", "y_offset": 826, "block_height": 166, "target_chars": 800}
+{"chars_rendered": 800, "cer": 0.0475, "length_ratio": 0.995, "arm": "B", "lang": "zh", "sample_id": 7, "condition": "fill_800", "y_offset": 0, "target_chars": 800}
+{"chars_rendered": 2000, "cer": 0.7165, "length_ratio": 0.92, "arm": "B", "lang": "zh", "sample_id": 7, "condition": "fill_2000", "y_offset": 0, "target_chars": 2000}
+{"chars_rendered": 4000, "cer": 1.0, "length_ratio": 2.324, "arm": "B", "lang": "zh", "sample_id": 7, "condition": "fill_4000", "y_offset": 0, "target_chars": 4000}
+{"chars_rendered": 5058, "cer": 0.26631079478054565, "length_ratio": 0.9715302491103203, "arm": "B", "lang": "zh", "sample_id": 7, "condition": "fill_8000", "y_offset": 0, "target_chars": 8000}
+{"chars_rendered": 5058, "cer": 0.26631079478054565, "length_ratio": 0.9715302491103203, "arm": "B", "lang": "zh", "sample_id": 7, "condition": "fill_max", "y_offset": 0, "target_chars": 6000}
+{"chars_rendered": 800, "cer": 0.05625, "length_ratio": 1.015, "arm": "A", "lang": "zh", "sample_id": 8, "condition": "top", "y_offset": 0, "block_height": 180, "target_chars": 800}
+{"chars_rendered": 800, "cer": 0.05375, "length_ratio": 0.99875, "arm": "A", "lang": "zh", "sample_id": 8, "condition": "middle", "y_offset": 406, "block_height": 180, "target_chars": 800}
+{"chars_rendered": 712, "cer": 0.03932584269662921, "length_ratio": 1.0042134831460674, "arm": "A", "lang": "zh", "sample_id": 8, "condition": "bottom", "y_offset": 812, "block_height": 180, "target_chars": 800}
+{"chars_rendered": 800, "cer": 0.05625, "length_ratio": 1.015, "arm": "B", "lang": "zh", "sample_id": 8, "condition": "fill_800", "y_offset": 0, "target_chars": 800}
+{"chars_rendered": 2000, "cer": 1.0, "length_ratio": 1.639, "arm": "B", "lang": "zh", "sample_id": 8, "condition": "fill_2000", "y_offset": 0, "target_chars": 2000}
+{"chars_rendered": 4000, "cer": 1.0, "length_ratio": 3.0025, "arm": "B", "lang": "zh", "sample_id": 8, "condition": "fill_4000", "y_offset": 0, "target_chars": 4000}
+{"chars_rendered": 4817, "cer": 0.8912186007888727, "length_ratio": 0.5808594560930039, "arm": "B", "lang": "zh", "sample_id": 8, "condition": "fill_8000", "y_offset": 0, "target_chars": 8000}
+{"chars_rendered": 4817, "cer": 0.8912186007888727, "length_ratio": 0.5808594560930039, "arm": "B", "lang": "zh", "sample_id": 8, "condition": "fill_max", "y_offset": 0, "target_chars": 6000}
+{"chars_rendered": 800, "cer": 0.06625, "length_ratio": 0.98375, "arm": "A", "lang": "zh", "sample_id": 9, "condition": "top", "y_offset": 0, "block_height": 152, "target_chars": 800}
+{"chars_rendered": 800, "cer": 0.0325, "length_ratio": 0.98875, "arm": "A", "lang": "zh", "sample_id": 9, "condition": "middle", "y_offset": 420, "block_height": 152, "target_chars": 800}
+{"chars_rendered": 730, "cer": 0.10273972602739725, "length_ratio": 0.9712328767123287, "arm": "A", "lang": "zh", "sample_id": 9, "condition": "bottom", "y_offset": 840, "block_height": 152, "target_chars": 800}
+{"chars_rendered": 800, "cer": 0.06625, "length_ratio": 0.98375, "arm": "B", "lang": "zh", "sample_id": 9, "condition": "fill_800", "y_offset": 0, "target_chars": 800}
+{"chars_rendered": 2000, "cer": 1.0, "length_ratio": 1.489, "arm": "B", "lang": "zh", "sample_id": 9, "condition": "fill_2000", "y_offset": 0, "target_chars": 2000}
+{"chars_rendered": 4000, "cer": 0.98975, "length_ratio": 0.7125, "arm": "B", "lang": "zh", "sample_id": 9, "condition": "fill_4000", "y_offset": 0, "target_chars": 4000}
+{"chars_rendered": 4725, "cer": 1.0, "length_ratio": 1.995132275132275, "arm": "B", "lang": "zh", "sample_id": 9, "condition": "fill_8000", "y_offset": 0, "target_chars": 8000}
+{"chars_rendered": 4725, "cer": 1.0, "length_ratio": 1.995132275132275, "arm": "B", "lang": "zh", "sample_id": 9, "condition": "fill_max", "y_offset": 0, "target_chars": 6000}
+{"chars_rendered": 800, "cer": 0.055, "length_ratio": 0.9925, "arm": "A", "lang": "zh", "sample_id": 10, "condition": "top", "y_offset": 0, "block_height": 138, "target_chars": 800}
+{"chars_rendered": 800, "cer": 0.0425, "length_ratio": 0.99125, "arm": "A", "lang": "zh", "sample_id": 10, "condition": "middle", "y_offset": 427, "block_height": 138, "target_chars": 800}
+{"chars_rendered": 766, "cer": 0.05352480417754569, "length_ratio": 1.0052219321148825, "arm": "A", "lang": "zh", "sample_id": 10, "condition": "bottom", "y_offset": 854, "block_height": 138, "target_chars": 800}
+{"chars_rendered": 800, "cer": 0.055, "length_ratio": 0.9925, "arm": "B", "lang": "zh", "sample_id": 10, "condition": "fill_800", "y_offset": 0, "target_chars": 800}
+{"chars_rendered": 2000, "cer": 1.0, "length_ratio": 2.5525, "arm": "B", "lang": "zh", "sample_id": 10, "condition": "fill_2000", "y_offset": 0, "target_chars": 2000}
+{"chars_rendered": 4000, "cer": 1.0, "length_ratio": 1.8825, "arm": "B", "lang": "zh", "sample_id": 10, "condition": "fill_4000", "y_offset": 0, "target_chars": 4000}
+{"chars_rendered": 5212, "cer": 1.0, "length_ratio": 2.479854182655411, "arm": "B", "lang": "zh", "sample_id": 10, "condition": "fill_8000", "y_offset": 0, "target_chars": 8000}
+{"chars_rendered": 5212, "cer": 1.0, "length_ratio": 2.479854182655411, "arm": "B", "lang": "zh", "sample_id": 10, "condition": "fill_max", "y_offset": 0, "target_chars": 6000}
+{"chars_rendered": 800, "cer": 0.92875, "length_ratio": 0.78875, "arm": "A", "lang": "zh", "sample_id": 11, "condition": "top", "y_offset": 0, "block_height": 152, "target_chars": 800}
+{"chars_rendered": 800, "cer": 0.055, "length_ratio": 0.9875, "arm": "A", "lang": "zh", "sample_id": 11, "condition": "middle", "y_offset": 420, "block_height": 152, "target_chars": 800}
+{"chars_rendered": 748, "cer": 0.058823529411764705, "length_ratio": 0.9893048128342246, "arm": "A", "lang": "zh", "sample_id": 11, "condition": "bottom", "y_offset": 840, "block_height": 152, "target_chars": 800}
+{"chars_rendered": 800, "cer": 0.92875, "length_ratio": 0.78875, "arm": "B", "lang": "zh", "sample_id": 11, "condition": "fill_800", "y_offset": 0, "target_chars": 800}
+{"chars_rendered": 2000, "cer": 1.0, "length_ratio": 1.489, "arm": "B", "lang": "zh", "sample_id": 11, "condition": "fill_2000", "y_offset": 0, "target_chars": 2000}
+{"chars_rendered": 4000, "cer": 0.872, "length_ratio": 0.5635, "arm": "B", "lang": "zh", "sample_id": 11, "condition": "fill_4000", "y_offset": 0, "target_chars": 4000}
+{"chars_rendered": 5265, "cer": 1.0, "length_ratio": 2.3963912630579296, "arm": "B", "lang": "zh", "sample_id": 11, "condition": "fill_8000", "y_offset": 0, "target_chars": 8000}
+{"chars_rendered": 5265, "cer": 1.0, "length_ratio": 2.3963912630579296, "arm": "B", "lang": "zh", "sample_id": 11, "condition": "fill_max", "y_offset": 0, "target_chars": 6000}
+{"chars_rendered": 800, "cer": 0.055, "length_ratio": 0.99625, "arm": "A", "lang": "zh", "sample_id": 12, "condition": "top", "y_offset": 0, "block_height": 166, "target_chars": 800}
+{"chars_rendered": 800, "cer": 0.04625, "length_ratio": 1.0, "arm": "A", "lang": "zh", "sample_id": 12, "condition": "middle", "y_offset": 413, "block_height": 166, "target_chars": 800}
+{"chars_rendered": 740, "cer": 0.372972972972973, "length_ratio": 1.0824324324324324, "arm": "A", "lang": "zh", "sample_id": 12, "condition": "bottom", "y_offset": 826, "block_height": 166, "target_chars": 800}
+{"chars_rendered": 800, "cer": 0.055, "length_ratio": 0.99625, "arm": "B", "lang": "zh", "sample_id": 12, "condition": "fill_800", "y_offset": 0, "target_chars": 800}
+{"chars_rendered": 2000, "cer": 0.133, "length_ratio": 1.0215, "arm": "B", "lang": "zh", "sample_id": 12, "condition": "fill_2000", "y_offset": 0, "target_chars": 2000}
+{"chars_rendered": 4000, "cer": 1.0, "length_ratio": 1.3745, "arm": "B", "lang": "zh", "sample_id": 12, "condition": "fill_4000", "y_offset": 0, "target_chars": 4000}
+{"chars_rendered": 4992, "cer": 0.8515625, "length_ratio": 0.9787660256410257, "arm": "B", "lang": "zh", "sample_id": 12, "condition": "fill_8000", "y_offset": 0, "target_chars": 8000}
+{"chars_rendered": 4992, "cer": 0.8515625, "length_ratio": 0.9787660256410257, "arm": "B", "lang": "zh", "sample_id": 12, "condition": "fill_max", "y_offset": 0, "target_chars": 6000}
+{"chars_rendered": 800, "cer": 0.035, "length_ratio": 0.99125, "arm": "A", "lang": "zh", "sample_id": 13, "condition": "top", "y_offset": 0, "block_height": 152, "target_chars": 800}
+{"chars_rendered": 800, "cer": 0.02125, "length_ratio": 0.99, "arm": "A", "lang": "zh", "sample_id": 13, "condition": "middle", "y_offset": 420, "block_height": 152, "target_chars": 800}
+{"chars_rendered": 743, "cer": 0.02288021534320323, "length_ratio": 0.9959623149394348, "arm": "A", "lang": "zh", "sample_id": 13, "condition": "bottom", "y_offset": 840, "block_height": 152, "target_chars": 800}
+{"chars_rendered": 800, "cer": 0.035, "length_ratio": 0.99125, "arm": "B", "lang": "zh", "sample_id": 13, "condition": "fill_800", "y_offset": 0, "target_chars": 800}
+{"chars_rendered": 2000, "cer": 1.0, "length_ratio": 6.478, "arm": "B", "lang": "zh", "sample_id": 13, "condition": "fill_2000", "y_offset": 0, "target_chars": 2000}
+{"chars_rendered": 4000, "cer": 1.0, "length_ratio": 2.4455, "arm": "B", "lang": "zh", "sample_id": 13, "condition": "fill_4000", "y_offset": 0, "target_chars": 4000}
+{"chars_rendered": 4943, "cer": 1.0, "length_ratio": 2.6734776451547644, "arm": "B", "lang": "zh", "sample_id": 13, "condition": "fill_8000", "y_offset": 0, "target_chars": 8000}
+{"chars_rendered": 4943, "cer": 1.0, "length_ratio": 2.6734776451547644, "arm": "B", "lang": "zh", "sample_id": 13, "condition": "fill_max", "y_offset": 0, "target_chars": 6000}
+{"chars_rendered": 800, "cer": 0.0525, "length_ratio": 0.9825, "arm": "A", "lang": "zh", "sample_id": 14, "condition": "top", "y_offset": 0, "block_height": 166, "target_chars": 800}
+{"chars_rendered": 800, "cer": 0.02875, "length_ratio": 0.99375, "arm": "A", "lang": "zh", "sample_id": 14, "condition": "middle", "y_offset": 413, "block_height": 166, "target_chars": 800}
+{"chars_rendered": 760, "cer": 0.056578947368421055, "length_ratio": 0.9947368421052631, "arm": "A", "lang": "zh", "sample_id": 14, "condition": "bottom", "y_offset": 826, "block_height": 166, "target_chars": 800}
+{"chars_rendered": 800, "cer": 0.0525, "length_ratio": 0.9825, "arm": "B", "lang": "zh", "sample_id": 14, "condition": "fill_800", "y_offset": 0, "target_chars": 800}
+{"chars_rendered": 2000, "cer": 1.0, "length_ratio": 5.642, "arm": "B", "lang": "zh", "sample_id": 14, "condition": "fill_2000", "y_offset": 0, "target_chars": 2000}
+{"chars_rendered": 4000, "cer": 0.8, "length_ratio": 0.8325, "arm": "B", "lang": "zh", "sample_id": 14, "condition": "fill_4000", "y_offset": 0, "target_chars": 4000}
+{"chars_rendered": 5169, "cer": 1.0, "length_ratio": 1.3747339911007932, "arm": "B", "lang": "zh", "sample_id": 14, "condition": "fill_8000", "y_offset": 0, "target_chars": 8000}
+{"chars_rendered": 5169, "cer": 1.0, "length_ratio": 1.3747339911007932, "arm": "B", "lang": "zh", "sample_id": 14, "condition": "fill_max", "y_offset": 0, "target_chars": 6000}
+{"chars_rendered": 799, "cer": 1.0, "length_ratio": 1.6007509386733416, "arm": "A", "lang": "zh", "sample_id": 15, "condition": "top", "y_offset": 0, "block_height": 138, "target_chars": 800}
+{"chars_rendered": 799, "cer": 0.06758448060075094, "length_ratio": 0.9762202753441802, "arm": "A", "lang": "zh", "sample_id": 15, "condition": "middle", "y_offset": 427, "block_height": 138, "target_chars": 800}
+{"chars_rendered": 708, "cer": 0.062146892655367235, "length_ratio": 0.9774011299435028, "arm": "A", "lang": "zh", "sample_id": 15, "condition": "bottom", "y_offset": 854, "block_height": 138, "target_chars": 800}
+{"chars_rendered": 799, "cer": 1.0, "length_ratio": 1.6007509386733416, "arm": "B", "lang": "zh", "sample_id": 15, "condition": "fill_800", "y_offset": 0, "target_chars": 800}
+{"chars_rendered": 2000, "cer": 0.9275, "length_ratio": 0.802, "arm": "B", "lang": "zh", "sample_id": 15, "condition": "fill_2000", "y_offset": 0, "target_chars": 2000}
+{"chars_rendered": 4000, "cer": 0.9455, "length_ratio": 0.84225, "arm": "B", "lang": "zh", "sample_id": 15, "condition": "fill_4000", "y_offset": 0, "target_chars": 4000}
+{"chars_rendered": 4934, "cer": 1.0, "length_ratio": 1.5559383867044994, "arm": "B", "lang": "zh", "sample_id": 15, "condition": "fill_8000", "y_offset": 0, "target_chars": 8000}
+{"chars_rendered": 4934, "cer": 1.0, "length_ratio": 1.5559383867044994, "arm": "B", "lang": "zh", "sample_id": 15, "condition": "fill_max", "y_offset": 0, "target_chars": 6000}
+{"chars_rendered": 800, "cer": 0.98625, "length_ratio": 1.58, "arm": "A", "lang": "zh", "sample_id": 16, "condition": "top", "y_offset": 0, "block_height": 152, "target_chars": 800}
+{"chars_rendered": 800, "cer": 0.04875, "length_ratio": 0.99125, "arm": "A", "lang": "zh", "sample_id": 16, "condition": "middle", "y_offset": 420, "block_height": 152, "target_chars": 800}
+{"chars_rendered": 717, "cer": 0.45467224546722457, "length_ratio": 1.1617852161785216, "arm": "A", "lang": "zh", "sample_id": 16, "condition": "bottom", "y_offset": 840, "block_height": 152, "target_chars": 800}
+{"chars_rendered": 800, "cer": 0.98625, "length_ratio": 1.58, "arm": "B", "lang": "zh", "sample_id": 16, "condition": "fill_800", "y_offset": 0, "target_chars": 800}
+{"chars_rendered": 2000, "cer": 0.859, "length_ratio": 0.6515, "arm": "B", "lang": "zh", "sample_id": 16, "condition": "fill_2000", "y_offset": 0, "target_chars": 2000}
+{"chars_rendered": 4000, "cer": 0.9085, "length_ratio": 0.345, "arm": "B", "lang": "zh", "sample_id": 16, "condition": "fill_4000", "y_offset": 0, "target_chars": 4000}
+{"chars_rendered": 5119, "cer": 0.19261574526274663, "length_ratio": 1.0105489353389334, "arm": "B", "lang": "zh", "sample_id": 16, "condition": "fill_8000", "y_offset": 0, "target_chars": 8000}
+{"chars_rendered": 5119, "cer": 0.19261574526274663, "length_ratio": 1.0105489353389334, "arm": "B", "lang": "zh", "sample_id": 16, "condition": "fill_max", "y_offset": 0, "target_chars": 6000}
+{"chars_rendered": 800, "cer": 0.08625, "length_ratio": 0.97125, "arm": "A", "lang": "zh", "sample_id": 17, "condition": "top", "y_offset": 0, "block_height": 166, "target_chars": 800}
+{"chars_rendered": 800, "cer": 1.0, "length_ratio": 11.96625, "arm": "A", "lang": "zh", "sample_id": 17, "condition": "middle", "y_offset": 413, "block_height": 166, "target_chars": 800}
+{"chars_rendered": 746, "cer": 0.032171581769437, "length_ratio": 0.9879356568364611, "arm": "A", "lang": "zh", "sample_id": 17, "condition": "bottom", "y_offset": 826, "block_height": 166, "target_chars": 800}
+{"chars_rendered": 800, "cer": 0.08625, "length_ratio": 0.97125, "arm": "B", "lang": "zh", "sample_id": 17, "condition": "fill_800", "y_offset": 0, "target_chars": 800}
+{"chars_rendered": 2000, "cer": 0.5065, "length_ratio": 1.1845, "arm": "B", "lang": "zh", "sample_id": 17, "condition": "fill_2000", "y_offset": 0, "target_chars": 2000}
+{"chars_rendered": 3999, "cer": 1.0, "length_ratio": 3.154538634658665, "arm": "B", "lang": "zh", "sample_id": 17, "condition": "fill_4000", "y_offset": 0, "target_chars": 4000}
+{"chars_rendered": 5023, "cer": 1.0, "length_ratio": 2.833366514035437, "arm": "B", "lang": "zh", "sample_id": 17, "condition": "fill_8000", "y_offset": 0, "target_chars": 8000}
+{"chars_rendered": 5023, "cer": 1.0, "length_ratio": 2.833366514035437, "arm": "B", "lang": "zh", "sample_id": 17, "condition": "fill_max", "y_offset": 0, "target_chars": 6000}
+{"chars_rendered": 800, "cer": 0.055, "length_ratio": 0.99125, "arm": "A", "lang": "zh", "sample_id": 18, "condition": "top", "y_offset": 0, "block_height": 166, "target_chars": 800}
+{"chars_rendered": 800, "cer": 1.0, "length_ratio": 13.91375, "arm": "A", "lang": "zh", "sample_id": 18, "condition": "middle", "y_offset": 413, "block_height": 166, "target_chars": 800}
+{"chars_rendered": 794, "cer": 0.027707808564231738, "length_ratio": 0.9962216624685138, "arm": "A", "lang": "zh", "sample_id": 18, "condition": "bottom", "y_offset": 826, "block_height": 166, "target_chars": 800}
+{"chars_rendered": 800, "cer": 0.055, "length_ratio": 0.99125, "arm": "B", "lang": "zh", "sample_id": 18, "condition": "fill_800", "y_offset": 0, "target_chars": 800}
+{"chars_rendered": 2000, "cer": 0.121, "length_ratio": 0.981, "arm": "B", "lang": "zh", "sample_id": 18, "condition": "fill_2000", "y_offset": 0, "target_chars": 2000}
+{"chars_rendered": 4000, "cer": 0.2265, "length_ratio": 1.08775, "arm": "B", "lang": "zh", "sample_id": 18, "condition": "fill_4000", "y_offset": 0, "target_chars": 4000}
+{"chars_rendered": 4788, "cer": 1.0, "length_ratio": 2.0781119465329994, "arm": "B", "lang": "zh", "sample_id": 18, "condition": "fill_8000", "y_offset": 0, "target_chars": 8000}
+{"chars_rendered": 4788, "cer": 1.0, "length_ratio": 2.0781119465329994, "arm": "B", "lang": "zh", "sample_id": 18, "condition": "fill_max", "y_offset": 0, "target_chars": 6000}
+{"chars_rendered": 800, "cer": 0.1625, "length_ratio": 0.97875, "arm": "A", "lang": "zh", "sample_id": 19, "condition": "top", "y_offset": 0, "block_height": 152, "target_chars": 800}
+{"chars_rendered": 800, "cer": 0.04125, "length_ratio": 0.99, "arm": "A", "lang": "zh", "sample_id": 19, "condition": "middle", "y_offset": 420, "block_height": 152, "target_chars": 800}
+{"chars_rendered": 736, "cer": 0.08831521739130435, "length_ratio": 0.9918478260869565, "arm": "A", "lang": "zh", "sample_id": 19, "condition": "bottom", "y_offset": 840, "block_height": 152, "target_chars": 800}
+{"chars_rendered": 800, "cer": 0.1625, "length_ratio": 0.97875, "arm": "B", "lang": "zh", "sample_id": 19, "condition": "fill_800", "y_offset": 0, "target_chars": 800}
+{"chars_rendered": 2000, "cer": 0.196, "length_ratio": 0.914, "arm": "B", "lang": "zh", "sample_id": 19, "condition": "fill_2000", "y_offset": 0, "target_chars": 2000}
+{"chars_rendered": 4000, "cer": 1.0, "length_ratio": 2.00975, "arm": "B", "lang": "zh", "sample_id": 19, "condition": "fill_4000", "y_offset": 0, "target_chars": 4000}
+{"chars_rendered": 5112, "cer": 0.9407276995305164, "length_ratio": 0.2881455399061033, "arm": "B", "lang": "zh", "sample_id": 19, "condition": "fill_8000", "y_offset": 0, "target_chars": 8000}
+{"chars_rendered": 5112, "cer": 0.9407276995305164, "length_ratio": 0.2881455399061033, "arm": "B", "lang": "zh", "sample_id": 19, "condition": "fill_max", "y_offset": 0, "target_chars": 6000}

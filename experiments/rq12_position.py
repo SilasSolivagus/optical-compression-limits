@@ -52,13 +52,38 @@ def block_height(text: str) -> int:
     return int(rows.max() - rows.min() + 1) if len(rows) else 0
 
 
-def offset_for(position: str, blk_h: int) -> int:
+def offset_for(position: str, blk_h: int, text: str = "") -> int:
+    """按位置算纵向偏移。
+
+    **已知缺陷（首轮实验受其影响，见报告 §3.10.3）**：
+    初版直接用「可用高度 − 墨迹高度」作为置底偏移。墨迹高度不含行距的
+    上下留白，而渲染器的换行条件是 y + line_height <= max_y，
+    故置底时最后一行装不下，系统性少渲染约一行。
+    英文实测均值 698.9 字（应为 800），中文 749.3 字。
+
+    修正：对 text 二分搜索「仍能渲染出与偏移 0 相同字数」的最大偏移量。
+    该做法不依赖渲染器内部实现，故不会再被行距、边距的改动破坏。
+    """
     usable = CANVAS - 2 * MARGIN
     if position == "top":
         return 0
-    if position == "middle":
-        return max(0, (usable - blk_h) // 2)
-    return max(0, usable - blk_h)      # bottom
+    if not text:                                   # 兼容旧调用
+        return max(0, (usable - blk_h) // 2) if position == "middle" else max(0, usable - blk_h)
+
+    def rendered_at(off: int) -> int:
+        cfg = RenderConfig(canvas_size=CANVAS, font_path=FONT_PATH,
+                           font_size=FONT_SIZE, margin=MARGIN, y_offset=off)
+        return render_text(text, cfg).chars_rendered
+
+    target = rendered_at(0)
+    lo, hi = 0, usable
+    while lo < hi:                                 # 最大的、仍能装下 target 字的偏移
+        mid = (lo + hi + 1) // 2
+        if rendered_at(mid) >= target:
+            lo = mid
+        else:
+            hi = mid - 1
+    return lo if position == "bottom" else lo // 2
 
 
 def load_model():
@@ -137,7 +162,7 @@ def main() -> None:
                     key = ("A", lang, sid, pos)
                     if key in finished:
                         continue
-                    off = offset_for(pos, blk_h)
+                    off = offset_for(pos, blk_h, head)
                     rec, _ = run_one(model, tokenizer, head, off)
                     rec |= {"arm": "A", "lang": lang, "sample_id": sid,
                             "condition": pos, "y_offset": off,

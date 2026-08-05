@@ -860,6 +860,70 @@ than emitting a normal-looking verdict.
 **This does not affect §3.8's conclusion** — the control in §3.8.4 is an English comparison, and
 the English arm answered it cleanly. The Chinese arm was supplementary.
 
+#### 3.10.3 The Chinese rerun (RQ12b): still unusable, but for a different reason
+
+The Chinese arm was rerun on a new corpus — forced simplified, quality-gated, with zero window
+overlap (160 inferences). **The traditional-character problem is solved, but the arm still fails
+the reliability gate**, now for a different reason:
+
+| Position | Mean CER | Median CER | Mean lr | Median lr | Collapses | Max lr |
+|---|---|---|---|---|---|---|
+| Top | 0.353 | 0.081 | 2.64 | 1.00 | 5/20 | 16.4 |
+| Middle | 0.336 | 0.054 | 3.12 | 0.99 | 5/20 | 15.4 |
+| Bottom | 0.173 | 0.060 | 0.99 | 0.99 | **0/20** | 1.3 |
+
+**All medians are normal (lr ≈ 1.0); the means are dragged up by a few extreme collapses.**
+This differs from the first round, which collapsed across the board (median lr above 2.4);
+this round 25% of samples collapse.
+
+**An observation worth recording that could not be cleanly measured**: the bottom condition
+shows **zero collapses across 20 samples**, while top and middle collapse 5 each, and the
+collapsing sample IDs barely overlap (top [3,5,6,15,16], middle [0,2,3,17,18]) — so it is not
+that certain passages are inherently hard. After excluding collapsed samples, CER is in fact
+slightly *higher* at the bottom (0.139 / 0.115 / 0.173), meaning **position affects "whether it
+collapses" in the opposite direction from how it affects "how accurately it reads."** This
+report cannot quantify the phenomenon cleanly under 25% contamination; it is recorded as an
+observation, not a conclusion.
+
+#### 3.10.4 A design defect: the bottom condition systematically renders less
+
+While checking the above, a defect in this experiment was found that **affects both the English
+and Chinese arms**:
+
+```
+Position   English chars rendered   Chinese chars rendered   (target 800 for both)
+Top                 799.9                    799.9
+Middle              799.9                    799.9
+Bottom              698.9                    749.3          ← 20/20 render short
+```
+
+**Cause**: the bottom offset was computed as "usable height − ink height," but ink height
+excludes the leading above and below the text; the renderer's wrapping condition is
+`y + line_height <= max_y`, so the last line does not fit and roughly one line is lost.
+
+**The effect on the English conclusion is quantifiable and negligible:**
+
+```
+Slope of the English arm-B curve here  (0.0033−0.0031)/(2000−800) = 1.6e-7 CER/char
+Bottom renders 101 characters fewer; predicted CER difference     0.000016
+Measured position effect                                          0.0515
+→ The measured effect is 3270× the magnitude of the confound
+```
+
+Moreover the confound's direction **makes the bottom look better** (less text is easier to
+read), while the bottom measured *worse* — so the true position penalty can only be larger than
+0.0515. The direction is conservative and **§3.10's English conclusion is unaffected.**
+
+**For Chinese the effect is not negligible**: the Chinese CER curve is not flat in this range
+(0.353 at 800 characters, 0.724 at 2000), so 51 fewer characters predicts a CER difference of
+0.0157 — nearly a thousand times the English figure and comparable to the real effects.
+**This is a second, independent reason the Chinese arm is unusable.**
+
+**Fixed**: `offset_for()` now binary-searches the largest offset that still renders the same
+character count as offset 0, rather than relying on ink height, so it cannot be broken again by
+changes to leading or margin. **The fix postdates the data in this section, so these data still
+carry the defect; this is stated as-is.**
+
 ---
 
 ## 4. Limitations
