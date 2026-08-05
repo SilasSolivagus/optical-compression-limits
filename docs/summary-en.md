@@ -2,7 +2,7 @@
 
 **Three separable constraints: glyph legibility, recognition capacity, and decoder output length**
 
-*Extended abstract. Full report, pre-registration, raw data, and analysis scripts: [repository link]*
+*Extended abstract. Full report, pre-registration, raw data, and analysis scripts: https://github.com/SilasSolivagus/optical-compression-limits*
 
 ---
 
